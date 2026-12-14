@@ -5,7 +5,7 @@ Confirmá tu correo
 Tu código de verificación
 ========================
 
-Hola Ignacio, ingresá este código en Ziguu para confirmar que ignacio@grupocanter.com es tuyo. Así podés recuperar tu cuenta si algún día olvidás la contraseña.
+Hola Ignacio, ingresá este código en Ziguu para confirmar que ignacio@grupocanter.com: mailto:ignacio@grupocanter.com es tuyo. Así podés recuperar tu cuenta si algún día olvidás la contraseña.
 
 482 915
 

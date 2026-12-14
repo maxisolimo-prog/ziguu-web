@@ -5,7 +5,7 @@ Recuperar acceso
 ¿Olvidaste tu contraseña?
 ========================
 
-Hola Ignacio, recibimos un pedido para restablecer la contraseña de ignacio@grupocanter.com. Tocá el botón y elegí una nueva.
+Hola Ignacio, recibimos un pedido para restablecer la contraseña de ignacio@grupocanter.com: mailto:ignacio@grupocanter.com. Tocá el botón y elegí una nueva.
 
 Elegir nueva contraseña: https://ziguu.com/reset?t=9f2c
 

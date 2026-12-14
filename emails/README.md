@@ -17,6 +17,15 @@ Otros archivos:
 
 Plantillas **Mustache** (Handlebars, mustache.js, chevron, etc.): `{{variable}}` texto escapado, `{{#lista}}…{{/lista}}` filas repetidas, `{{#cond}}…{{/cond}}` y `{{^cond}}…{{/cond}}` bloques opcionales. Variables comunes: `assets_url`, `url_app` (Ziguu o el portal), `url_preferencias`, `url_ayuda` y, en los avisos que lo llevan, `url_baja`.
 
+## Tildes y eñes (importante)
+
+Todo es UTF-8. Si en el asunto ves «Restablec? tu contrase?a», el problema no es la plantilla sino cómo se arma el correo al enviarlo:
+
+- **Asunto**: tiene que ir codificado según RFC 2047, por ejemplo `Subject: =?UTF-8?B?UmVzdGFibGVjw6kgdHUgY29udHJhc2XDsWEgZGUgWmlndXU=?=`. Las librerías lo hacen solas si les decís que el texto es UTF-8: Nodemailer lo hace por defecto (no armes el header a mano), PHPMailer necesita `$mail->CharSet = 'UTF-8';`, Python `email.message.EmailMessage` lo hace solo, Laravel/Symfony Mailer también. Si usás una API (SES, SendGrid, Resend, Postmark), mandá el asunto como string UTF-8 en el JSON, sin pasarlo por `utf8_decode` ni latin-1.
+- **Cuerpo**: `Content-Type: text/html; charset=UTF-8` y `text/plain; charset=UTF-8`, con `Content-Transfer-Encoding: quoted-printable` o `base64`.
+- **Archivos**: leé las plantillas como UTF-8 (`fs.readFileSync(path, 'utf8')`, `open(path, encoding='utf-8')`).
+- **Remitente con nombre**: si el nombre lleva tilde, también va codificado (`=?UTF-8?B?...?=`).
+
 ## Reglas de envío (resumen)
 
 1. **Horario laboral**: los avisos que no son urgentes salen de lunes a sábado de 8 a 20 h (Córdoba); fuera de horario quedan en cola para las 8:00. Seguridad, accesos y OC salen al momento.
@@ -45,7 +54,7 @@ Reglas de producto: a un proveedor nunca se le muestran precios ni nombres de ot
 | `invitacion-empresa` | Invitación a Ziguu | Comprador nuevo (alta por invitación) | Alguien de Ziguu o un miembro de una cámara invita a una empresa nueva con código/token. | Inmediato, a cualquier hora. | Una por empresa. Si además va por WhatsApp, el correo sale igual porque trae el código. | `{{invitador}} te invitó a comprar con Ziguu` | Imprescindible |
 | `invitacion-equipo` | Invitación al equipo | Usuario invitado por un admin de la empresa | Un admin agrega un usuario a su organización (Usuarios y roles). | Inmediato, a cualquier hora. | Una por usuario; se puede reenviar a mano desde Usuarios. | `{{invitador}} te sumó al equipo de compras de {{empresa}}` | Imprescindible |
 | `verificar-email` | Verificar correo | Cualquier usuario nuevo (comprador o proveedor) | Alta de cuenta o cambio de email. | Inmediato, a cualquier hora. | Siempre por correo, nunca se agrupa. | `{{codigo}} es tu código de Ziguu` | Imprescindible |
-| `bienvenida-comprador` | Bienvenida (comprador) | Comprador que terminó el alta | Primer ingreso / alta completa de una empresa compradora. | Inmediato, a cualquier hora. | Una sola vez, después del alta. | `Bienvenido a Ziguu, {{nombre}}` | Imprescindible |
+| `bienvenida-comprador` | Bienvenida (comprador) | Comprador que terminó el alta | Primer ingreso / alta completa de una empresa compradora. | Inmediato, a cualquier hora. | Una sola vez, después del alta. | `{{nombre}}, te damos la bienvenida a Ziguu` | Imprescindible |
 | `recuperar-contrasena` | Recuperar contraseña | Cualquier usuario | El usuario toca «Olvidé mi contraseña». | Inmediato, a cualquier hora. | Siempre por correo, nunca se agrupa. | `Restablecé tu contraseña de Ziguu` | Imprescindible |
 | `contrasena-cambiada` | Contraseña cambiada | Cualquier usuario | Se cambió la contraseña (por reset o desde el perfil). | Inmediato, a cualquier hora. | Siempre por correo, nunca se agrupa. | `Tu contraseña de Ziguu cambió` | Imprescindible |
 | `nuevo-inicio-sesion` | Inicio de sesión nuevo | Cualquier usuario | Ingreso desde un dispositivo o navegador que no se usó antes. | Inmediato, a cualquier hora. | Máximo 1 por dispositivo nuevo. | `Nuevo ingreso a tu cuenta de Ziguu` | Recomendado |

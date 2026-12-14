@@ -30,6 +30,15 @@ Otros archivos:
 
 Plantillas **Mustache** (Handlebars, mustache.js, chevron, etc.): `{B}variable{E}` texto escapado, `{B}#lista{E}…{B}/lista{E}` filas repetidas, `{B}#cond{E}…{B}/cond{E}` y `{B}^cond{E}…{B}/cond{E}` bloques opcionales. Variables comunes: `assets_url`, `url_app` (Ziguu o el portal), `url_preferencias`, `url_ayuda` y, en los avisos que lo llevan, `url_baja`.
 
+## Tildes y eñes (importante)
+
+Todo es UTF-8. Si en el asunto ves «Restablec? tu contrase?a», el problema no es la plantilla sino cómo se arma el correo al enviarlo:
+
+- **Asunto**: tiene que ir codificado según RFC 2047, por ejemplo `Subject: =?UTF-8?B?UmVzdGFibGVjw6kgdHUgY29udHJhc2XDsWEgZGUgWmlndXU=?=`. Las librerías lo hacen solas si les decís que el texto es UTF-8: Nodemailer lo hace por defecto (no armes el header a mano), PHPMailer necesita `$mail->CharSet = 'UTF-8';`, Python `email.message.EmailMessage` lo hace solo, Laravel/Symfony Mailer también. Si usás una API (SES, SendGrid, Resend, Postmark), mandá el asunto como string UTF-8 en el JSON, sin pasarlo por `utf8_decode` ni latin-1.
+- **Cuerpo**: `Content-Type: text/html; charset=UTF-8` y `text/plain; charset=UTF-8`, con `Content-Transfer-Encoding: quoted-printable` o `base64`.
+- **Archivos**: leé las plantillas como UTF-8 (`fs.readFileSync(path, 'utf8')`, `open(path, encoding='utf-8')`).
+- **Remitente con nombre**: si el nombre lleva tilde, también va codificado (`=?UTF-8?B?...?=`).
+
 ## Reglas de envío (resumen)
 
 1. **Horario laboral**: los avisos que no son urgentes salen de lunes a sábado de 8 a 20 h (Córdoba); fuera de horario quedan en cola para las 8:00. Seguridad, accesos y OC salen al momento.

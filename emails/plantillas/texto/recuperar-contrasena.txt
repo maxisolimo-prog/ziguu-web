@@ -5,7 +5,7 @@ Recuperar acceso
 ¿Olvidaste tu contraseña?
 ========================
 
-Hola {{nombre}}, recibimos un pedido para restablecer la contraseña de {{email}}. Tocá el botón y elegí una nueva.
+Hola {{nombre}}, recibimos un pedido para restablecer la contraseña de {{email}}: mailto:{{email}}. Tocá el botón y elegí una nueva.
 
 Elegir nueva contraseña: {{url_reset}}
 

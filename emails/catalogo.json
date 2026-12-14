@@ -98,8 +98,8 @@
    "regla": "Una sola vez, después del alta.",
    "adjuntos": "",
    "baja": false,
-   "subject_tpl": "Bienvenido a Ziguu, {{nombre}}",
-   "subject": "Bienvenido a Ziguu, Ignacio",
+   "subject_tpl": "{{nombre}}, te damos la bienvenida a Ziguu",
+   "subject": "Ignacio, te damos la bienvenida a Ziguu",
    "preheader_tpl": "Tres pasos para tu primera compra con ahorro.",
    "preheader": "Tres pasos para tu primera compra con ahorro.",
    "vars": {
