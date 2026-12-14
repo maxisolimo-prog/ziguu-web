@@ -1,0 +1,32 @@
+Pedido #{{pedido}}
+
+Pedido de cotización
+
+{{empresa_compradora}} te pide precio
+========================
+
+Hola {{nombre}}, {{comprador}} de {{empresa_compradora}} necesita estos materiales para {{obra}}. Cargá tus precios y listo.
+
+Ítem · Cantidad
+{{#items}}{{item}} · {{cant}} {{unidad}}
+{{/items}}
+
+{{#mas_items}}y {{mas_items}} ítems más en el pedido.
+{{/mas_items}}
+
+Cierra · {{cierre}}
+Entrega en · {{lugar_entrega}}
+Condición de pago · {{pago}}
+
+Cotizar ahora: {{url_cotizar}}
+
+¿Primera vez? Te registrás con tu CUIT en un minuto. También podés responder con tu PDF o una foto del presupuesto: Ziguu lo lee por vos.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque {{empresa_compradora}} te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

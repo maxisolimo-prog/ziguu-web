@@ -1,0 +1,27 @@
+OC {{numero}}
+
+Incidente · {{obra}}
+
+Reportaron un problema con tu entrega
+========================
+
+{{tipo}} {{detalle}}
+
+OC · {{numero}}
+
+Ítem · {{item}}
+
+Reportó · {{reporto}}
+
+Fecha · {{fecha}}
+
+Responder incidente: {{url_incidente}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque {{empresa_compradora}} te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

@@ -1,0 +1,31 @@
+Auditoría
+
+Auditor IA
+
+{{titulo}}
+========================
+
+{{detalle}}
+
+Ítem · {{item}}
+
+Precio pagado · {{precio}}
+
+Tu promedio últimos 90 días · {{promedio}}
+
+Diferencia · {{diferencia}}
+
+Por qué te avisamos
+{{por_que}}
+
+Ver el caso: {{url_caso}} · Marcar como revisado: {{url_ok}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

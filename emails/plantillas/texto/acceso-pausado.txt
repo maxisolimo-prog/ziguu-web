@@ -1,0 +1,24 @@
+Cuenta
+
+Tu cuenta
+
+Pausamos los pedidos nuevos
+========================
+
+Hola {{nombre}}, la comisión de {{mes}} venció el {{vence}} y sigue pendiente. Mientras tanto no vas a recibir pedidos de cotización nuevos. Tus órdenes de compra en curso siguen igual.
+
+Saldo pendiente
+{{saldo}}
+
+Pagar y reactivar: {{url_pagar}}
+
+¿Ya pagaste? Respondé este correo con el comprobante y lo reactivamos.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque tenés cuenta de proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

@@ -1,0 +1,25 @@
+Equipo
+
+Equipo de {{empresa}}
+
+{{invitador}} te sumó a Ziguu
+========================
+
+Hola {{nombre}}, ya tenés lugar en el equipo de compras de {{empresa}}. Creá tu contraseña y vas a ver los pedidos, las cotizaciones y las órdenes de compra de tus obras.
+
+Empresa · {{empresa}}
+Tu rol · {{rol}}
+Usuario · {{email}}
+
+Crear mi contraseña: {{url_aceptar}}
+
+La invitación vence en 7 días. Si no esperabas este correo, podés ignorarlo.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque {{invitador}} te agregó a {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

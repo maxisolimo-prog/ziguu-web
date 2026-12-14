@@ -1,0 +1,42 @@
+Semana {{semana}}
+
+Resumen semanal · {{semana}}
+
+Ahorraste {{ahorro}} esta semana
+========================
+
+Ahorro vs. mejor proveedor único
+{{ahorro}}
+Acumulado del año: {{ahorro_anual}}
+
+{{pedidos}} pedidos
+{{ocs}} órdenes de compra
+{{cotizaciones}}
+cotizaciones
+
+Dónde más ahorraste
+
+Ítem · Obra · Ahorro
+{{#top}}{{item}} · {{obra}} · {{ahorro}}
+{{/top}}
+
+EN LA RED ZIGUU
+
+Cómo se movieron los precios este mes
+
+{{#red_precios}}{{label}} · {{valor}}
+{{/red_precios}}
+
+Promedio anónimo de todas las empresas que compran con Ziguu en tu zona. Nadie ve los precios ni los proveedores de otra empresa.
+
+Ver el tablero: {{url_tablero}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

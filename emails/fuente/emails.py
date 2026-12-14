@@ -712,3 +712,176 @@ E.append(dict(
 ))
 
 GROUPS = ["Cuenta y acceso", "Comprador", "Proveedor"]
+
+# ============ NUEVOS (14/12, segunda vuelta) ============
+
+E.append(dict(
+    id="oc-rechazada", actor="Comprador", name="OC rechazada o modificada", priority=IMP,
+    to="Comprador que emitió la OC",
+    trigger="El proveedor rechaza la OC o propone cambios (precio, cantidad, fecha) desde su portal.",
+    subject="{{proveedor}} {{accion}} la OC {{numero}}",
+    preheader="{{motivo_corto}}. El siguiente mejor precio es de {{siguiente}}.",
+    tag="OC {{numero}}", reason=R_COMPRA,
+    body=[
+        kicker("{{obra}} · Pedido #{{pedido}}"),
+        h1("{{proveedor}} {{accion}} tu orden"),
+        quote("Motivo de {{proveedor}}", "{{motivo}}"),
+        table("cambios", [("Ítem", "left", None), ("Pediste", "right", None), ("Propone", "right", None)],
+              ["{{item}}", "{{antes}}", '<span class="z-accent" style="color:@@accent@@;font-weight:600">{{ahora}}</span>']),
+        alert("info", "Tenés una alternativa", "En la comparativa el siguiente mejor precio es de <strong>{{siguiente}}</strong> ({{diferencia}} más). Podés pasarle la OC con un clic."),
+        button("Aceptar cambios", "{{url_aceptar}}", secondary=("Pasar a {{siguiente}}", "{{url_reasignar}}")),
+    ],
+    vars={"proveedor": "Proveedor", "accion": "«rechazó» o «propuso cambios en»", "numero": "Nº OC", "obra": "Obra", "pedido": "Nº pedido",
+          "motivo": "Texto del proveedor", "motivo_corto": "Resumen para el preheader", "cambios": "Lista: item, antes, ahora (vacía si rechazó)",
+          "siguiente": "Siguiente mejor proveedor en la matriz", "diferencia": "Diferencia $ o %", "url_aceptar": "Link aceptar",
+          "url_reasignar": "Link reasignar OC"},
+    sample={"proveedor": "Corralón Norte", "accion": "propuso cambios en", "numero": "0001-00000872", "obra": "Torre Norte", "pedido": "214",
+            "motivo": "Del cemento tenemos 200 bolsas para el jueves; las otras 100 llegan el martes. Si las querés todas juntas, sale $ 6.620.",
+            "motivo_corto": "Cambia fecha y precio del cemento", "empresa": "Grupo Canter",
+            "cambios": [{"item": "Cemento 25 kg · entrega", "antes": "17/12", "ahora": "17/12 y 22/12"},
+                        {"item": "Cemento 25 kg · precio", "antes": "$ 6.480", "ahora": "$ 6.620"}],
+            "siguiente": "Sanitarios Oeste", "diferencia": "$\u00a042.000", "url_aceptar": "https://ziguu.com/oc/872/aceptar",
+            "url_reasignar": "https://ziguu.com/oc/872/reasignar"},
+))
+
+E.append(dict(
+    id="invitacion-proveedor", actor="Proveedor", name="Invitación al portal", priority=IMP,
+    to="Proveedor que un comprador cargó en su maestro",
+    trigger="El comprador agrega un proveedor (uno por uno o por importación masiva) y ese CUIT todavía no tiene cuenta.",
+    subject="{{empresa_compradora}} te sumó como proveedor en Ziguu",
+    preheader="Recibí sus pedidos de cotización y órdenes de compra en un solo lugar. Sin instalar nada.",
+    tag="Portal de proveedores", reason=R_PROV,
+    body=[
+        kicker("Portal de proveedores"),
+        h1("{{empresa_compradora}} quiere comprarte por Ziguu"),
+        p("Hola {{nombre}}, <strong>{{empresa_compradora}}</strong> te agregó como proveedor. Desde ahora sus pedidos de cotización te llegan por WhatsApp y por acá, y cotizás desde el celular en minutos."),
+        kv([("Razón social", "{{razon_social}}", False), ("CUIT", "{{cuit}}", True), ("Rubro", "{{rubro}}", False)]),
+        p("Ya cargamos tus datos. Solo confirmá y elegí una contraseña.", size=14, muted=True, mb=8),
+        button("Activar mi cuenta gratis", "{{url_alta}}"),
+        spacer(8),
+        p("Si alguien de tu empresa ya tiene cuenta, te sumamos a esa misma: no se duplica. ¿Los datos no son tuyos? Respondé este correo y lo corregimos.", size=13, muted=True, mb=0),
+    ],
+    vars={"nombre": "Contacto", "empresa_compradora": "Comprador que lo invitó", "razon_social": "Razón social precargada",
+          "cuit": "CUIT", "rubro": "Rubro", "url_alta": "Link de alta precargada (token)"},
+    sample={"nombre": "Carlos", "empresa_compradora": "Grupo Canter", "razon_social": "Materiales Sur S.R.L.", "cuit": "30-71234567-8",
+            "rubro": "Corralón · materiales gruesos", "url_alta": "https://proveedores.ziguu.com/alta?t=ms71"},
+))
+
+E.append(dict(
+    id="pedido-cancelado", actor="Proveedor", name="Pedido cancelado", priority=REC,
+    to="Proveedores que recibieron el pedido",
+    trigger="El comprador cancela un pedido abierto.",
+    subject="{{empresa_compradora}} canceló el Pedido #{{pedido}}",
+    preheader="No hace falta que cotices. {{#motivo}}Motivo: {{motivo}}{{/motivo}}",
+    tag="Pedido #{{pedido}}", reason=R_PROV,
+    body=[
+        kicker("Pedido #{{pedido}} · {{obra}}"),
+        h1("Este pedido se canceló"),
+        p("Hola {{nombre}}, {{empresa_compradora}} canceló el pedido de {{items_total}} ítems para {{obra}}. No hace falta que cotices{{#cotizaste}} y tu cotización queda guardada en tu portal{{/cotizaste}}."),
+        "{{#motivo}}" + quote("Motivo", "{{motivo}}") + "{{/motivo}}",
+        button("Ver mis pedidos abiertos", "{{url_portal}}"),
+    ],
+    vars={"nombre": "Nombre", "empresa_compradora": "Comprador", "pedido": "Nº", "obra": "Obra", "items_total": "Ítems",
+          "cotizaste": "true si ya había cotizado", "motivo": "Motivo (opcional)", "url_portal": "Link"},
+    sample={"nombre": "Carlos", "empresa_compradora": "Grupo Canter", "pedido": "214", "obra": "Torre Norte", "items_total": "5",
+            "cotizaste": True, "motivo": "Se reprogramó el hormigonado para febrero.", "url_portal": "https://proveedores.ziguu.com"},
+))
+
+E.append(dict(
+    id="recordatorio-entrega", actor="Proveedor", name="Recordatorio de entrega", priority=REC,
+    to="Proveedor con entrega al día siguiente (copia al jefe de obra)",
+    trigger="Día hábil anterior a la fecha de entrega de una OC confirmada.",
+    subject="Mañana entregás la OC {{numero}} en {{obra}}",
+    preheader="{{direccion}} · {{horario}} · {{items_cant}} ítems.",
+    tag="OC {{numero}}", reason=R_PROV,
+    body=[
+        kicker("Entrega de mañana"),
+        h1("Mañana te esperan en {{obra}}"),
+        kv([("Día", "{{fecha}}", False), ("Horario de recepción", "{{horario}}", False), ("Dirección", "{{direccion}}", False),
+            ("Recibe", "{{recibe}}", False)]),
+        table("items", [("Ítem", "left", None), ("Cantidad", "right", None)], ["{{item}}", "{{cant}}"]),
+        "{{#indicaciones}}" + alert("info", "Indicaciones de la obra", "{{indicaciones}}") + "{{/indicaciones}}",
+        button("Confirmar entrega", "{{url_oc}}", secondary=("Avisar demora", "{{url_demora}}")),
+    ],
+    vars={"numero": "Nº OC", "obra": "Obra", "fecha": "Fecha", "horario": "Horario", "direccion": "Dirección", "recibe": "Quién recibe y teléfono",
+          "items": "Lista: item, cant", "items_cant": "Cantidad de ítems", "indicaciones": "Indicaciones (opcional)", "url_oc": "Link",
+          "url_demora": "Link para avisar demora"},
+    sample={"numero": "0001-00000871", "obra": "Torre Norte", "fecha": "jueves 17/12", "horario": "8 a 12 h", "direccion": "Av. Colón 4200, Córdoba",
+            "recibe": "Jefe de obra · 351 555-0142", "items_cant": "2", "indicaciones": "Entrar por calle lateral. Descarga con autoelevador propio.",
+            "items": [{"item": "Malla 15×15 Ø4,2", "cant": "40 paneles"}, {"item": "Ladrillo hueco 18", "cant": "2.500 u."}],
+            "url_oc": "https://proveedores.ziguu.com/oc/871", "url_demora": "https://proveedores.ziguu.com/oc/871/demora"},
+))
+
+# ---- Datos de la red (dependen de Bases y condiciones) ----
+NOTA_RED = "Promedio anónimo de todas las empresas que compran con Ziguu en tu zona. Nadie ve los precios ni los proveedores de otra empresa."
+for e in E:
+    if e["id"] == "resumen-semanal":
+        i = e["body"].index(next(b for b in e["body"] if "Ver el tablero" in b))
+        e["body"].insert(i, network("Cómo se movieron los precios este mes", "red_precios", NOTA_RED))
+        e["vars"]["red_precios"] = "Lista: label (material), valor (variación %). Datos agregados de la red"
+        e["sample"]["red_precios"] = [{"label": "Cemento 25 kg", "valor": "+4,1%"}, {"label": "Hierro 8 mm × 12 m", "valor": "−2,3%"},
+                                      {"label": "Ladrillo hueco 18", "valor": "+1,2%"}]
+    if e["id"] == "resultado-sin-adjudicar":
+        i = e["body"].index(next(b for b in e["body"] if "Ver mis cotizaciones" in b))
+        e["body"].insert(i, network("Lo más pedido en tu zona este mes", "red_demanda",
+                                    "Pedidos de todas las empresas de Ziguu en {{zona}}. Si cotizás rápido y completo, ganás más."))
+        e["vars"]["red_demanda"] = "Lista: label (material), valor (cantidad pedida). Datos agregados de la red"
+        e["vars"]["zona"] = "Zona del proveedor"
+        e["sample"]["red_demanda"] = [{"label": "Cemento 25 kg", "valor": "4.800 bolsas"}, {"label": "Hierro 8 mm × 12 m", "valor": "2.100 barras"},
+                                      {"label": "Ladrillo hueco 18", "valor": "38.000 u."}]
+        e["sample"]["zona"] = "Córdoba"
+
+# ---- Reglas de envío ----
+HL = "Lunes a sábado de 8 a 20 h (Córdoba); fuera de ese horario queda para las 8:00 del día siguiente."
+INM = "Inmediato, a cualquier hora."
+RULES = {
+    "invitacion-empresa": (INM, "Una por empresa. Si además va por WhatsApp, el correo sale igual porque trae el código.", False),
+    "invitacion-equipo": (INM, "Una por usuario; se puede reenviar a mano desde Usuarios.", False),
+    "verificar-email": (INM, "Siempre por correo, nunca se agrupa.", False),
+    "bienvenida-comprador": (INM, "Una sola vez, después del alta.", False),
+    "recuperar-contrasena": (INM, "Siempre por correo, nunca se agrupa.", False),
+    "contrasena-cambiada": (INM, "Siempre por correo, nunca se agrupa.", False),
+    "nuevo-inicio-sesion": (INM, "Máximo 1 por dispositivo nuevo.", False),
+    "cotizacion-recibida": (HL, "Solo la primera cotización de cada pedido avisa al toque; las siguientes se juntan en un aviso cada 2 h. Cuando responden todos va «Comparativa lista» en su lugar. Si el comprador tiene Ziguu abierto, no se manda.", True),
+    "comparativa-lista": (HL, "Una vez por pedido.", True),
+    "pedido-sin-respuesta": (HL, "Una vez por pedido, 24 h antes del cierre.", True),
+    "oc-emitidas": (INM, "Uno por tanda de OC del mismo pedido.", False),
+    "oc-confirmada": (HL, "Confirmaciones del mismo pedido se juntan en ventanas de 1 h.", True),
+    "oc-rechazada": (INM, "Uno por OC. También avisa en la app.", False),
+    "factura-con-diferencias": (HL, "Si la factura vino en un lote, va dentro de «Lote procesado» y no por separado.", True),
+    "facturas-lote": (INM, "Al terminar de leer el lote.", True),
+    "alerta-auditor": (HL, "Resumen diario a las 8:00 con todas las alertas; solo las facturas duplicadas avisan al momento.", True),
+    "acopio-saldo": (HL, "Una vez al bajar del 20%, otra al 5% y 15 días antes de que venza.", True),
+    "resumen-semanal": ("Lunes 8:00.", "Solo si hubo actividad la semana anterior.", True),
+    "solicitud-cotizacion": (HL, "Sale junto con el WhatsApp (canal principal). Pedidos cargados fuera de horario salen a las 8:00.", False),
+    "recordatorio-cotizacion": (HL, "WhatsApp primero; por correo solo si el WhatsApp no se leyó en 2 h. Máximo 2 por pedido. No se manda si ya abrió el link.", True),
+    "cotizacion-enviada": (INM, "Si cotizó respondiendo por WhatsApp (PDF o foto), se confirma por WhatsApp y no por correo.", False),
+    "puja-superada": (HL, "Máximo 1 cada 6 h por pedido, juntando todos los ítems superados.", True),
+    "oc-recibida": (INM, "Junto con el WhatsApp. Lleva el PDF de la OC adjunto.", False),
+    "resultado-sin-adjudicar": (HL, "Una vez, al cerrar el pedido.", True),
+    "bienvenida-proveedor": (INM, "Una sola vez, al validar el CUIT.", False),
+    "invitacion-proveedor": (HL, "Una por CUIT aunque el comprador cargue 2 vendedores; si el CUIT ya tiene cuenta no se manda y se vincula solo. Las importaciones masivas salen en tandas de 50 por hora.", False),
+    "factura-pendiente": (HL, "A los 3 días de la entrega y otra vez a los 7. Después, solo en el portal.", True),
+    "incidente-entrega": (INM, "Junto con el WhatsApp. Copia al comprador.", False),
+    "nueva-consulta": (HL, "Solo si no la leyó en la app o el portal en 10 minutos; los mensajes del mismo hilo se juntan.", True),
+    "pedido-cancelado": (INM, "Junto con el WhatsApp, solo a quienes recibieron el pedido.", False),
+    "recordatorio-entrega": ("Día hábil anterior a la entrega, 8:00.", "Al proveedor, con copia al jefe de obra.", True),
+    "resumen-comision": ("Día 1 de cada mes, 9:00.", "Solo con la comisión de proveedores activada.", False),
+    "acceso-pausado": ("Día 6 de cada mes, 9:00.", "Solo con la comisión activada y saldo impago.", False),
+}
+ATTACH = {"oc-recibida": "PDF de la OC (oc-{{numero}}.pdf)", "oc-emitidas": "Opcional: Excel del importador Bejerman"}
+for e in E:
+    e["cuando"], e["regla"], e["baja"] = RULES[e["id"]]
+    e["adjuntos"] = ATTACH.get(e["id"], "")
+    if e["baja"]:
+        e["vars"]["url_baja"] = "Link para desactivar este tipo de aviso (y header List-Unsubscribe)"
+        e["sample"]["url_baja"] = "https://ziguu.com/perfil/avisos?off=" + e["id"]
+
+ORDER = ["invitacion-empresa", "invitacion-equipo", "verificar-email", "bienvenida-comprador", "recuperar-contrasena", "contrasena-cambiada",
+         "nuevo-inicio-sesion", "cotizacion-recibida", "comparativa-lista", "pedido-sin-respuesta", "oc-emitidas", "oc-confirmada", "oc-rechazada",
+         "factura-con-diferencias", "facturas-lote", "alerta-auditor", "acopio-saldo", "resumen-semanal", "invitacion-proveedor",
+         "bienvenida-proveedor", "solicitud-cotizacion", "recordatorio-cotizacion", "cotizacion-enviada", "puja-superada", "pedido-cancelado",
+         "oc-recibida", "resultado-sin-adjudicar", "recordatorio-entrega", "factura-pendiente", "incidente-entrega", "nueva-consulta",
+         "resumen-comision", "acceso-pausado"]
+assert sorted(ORDER) == sorted(e["id"] for e in E), set(ORDER) ^ set(e["id"] for e in E)
+E.sort(key=lambda e: ORDER.index(e["id"]))

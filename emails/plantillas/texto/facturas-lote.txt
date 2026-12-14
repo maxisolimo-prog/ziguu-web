@@ -1,0 +1,27 @@
+Facturas
+
+Carga masiva · {{archivo}}
+
+Tus facturas ya están leídas
+========================
+
+{{total}} facturas leídas · {{ok}} vinculadas a su OC · {{revisar}} para revisar
+
+Factura · Motivo · Importe
+{{#a_revisar}}{{proveedor}}
+{{numero}}
+{{motivo}}
+{{importe}}
+{{/a_revisar}}
+
+Revisar las {{revisar}} facturas: {{url_lote}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

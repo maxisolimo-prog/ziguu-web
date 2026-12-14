@@ -1,0 +1,25 @@
+Seguridad
+
+Recuperar acceso
+
+¿Olvidaste tu contraseña?
+========================
+
+Hola Ignacio, recibimos un pedido para restablecer la contraseña de ignacio@grupocanter.com. Tocá el botón y elegí una nueva.
+
+Elegir nueva contraseña: https://ziguu.com/reset?t=9f2c
+
+¿No fuiste vos?
+Ignorá este correo: tu contraseña no cambia. El enlace vence en 60 minutos y se usa una sola vez.
+
+Si el botón no funciona, copiá este enlace en tu navegador:
+https://ziguu.com/reset?t=9f2c
+
+Abrir Ziguu: https://ziguu.com ·
+Avisos por correo: https://ziguu.com/perfil/avisos ·
+Ayuda: https://ziguu.com/ayuda
+
+Recibís este correo por una acción en tu cuenta de Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

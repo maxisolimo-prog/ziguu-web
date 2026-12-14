@@ -1,0 +1,32 @@
+OC 0001-00000871
+
+Ganaste · Pedido #214
+
+Tenés una orden de compra nueva
+========================
+
+Hola Carlos, Grupo Canter te compró estos ítems para Torre Norte.
+
+Ítem · Cant. · Precio · Subtotal
+Malla 15×15 Ø4,2 · 40 · $ 3.857,50 · $ 154.300,00
+Ladrillo hueco 18 · 2.500 · $ 154,80 · $ 387.000,00
+Total (sin IVA) · $ 541.300,00
+
+OC · 0001-00000871
+
+Entrega · jueves 17/12
+
+Dirección · Av. Colón 4200, Córdoba
+
+Pago · 30 días
+
+Confirmar orden: https://proveedores.ziguu.com/oc/871 · Descargar PDF: https://proveedores.ziguu.com/oc/871.pdf
+
+Abrir Ziguu: https://proveedores.ziguu.com ·
+Avisos por correo: https://ziguu.com/perfil/avisos ·
+Ayuda: https://ziguu.com/ayuda
+
+Recibís este correo porque Grupo Canter te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

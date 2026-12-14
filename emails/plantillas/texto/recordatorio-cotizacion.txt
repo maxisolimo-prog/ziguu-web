@@ -1,0 +1,22 @@
+Pedido #{{pedido}}
+
+Pedido #{{pedido}} · {{obra}}
+
+Quedan {{quedan}} para cotizar
+========================
+
+Hola {{nombre}}, {{empresa_compradora}} cierra el pedido {{cierre}}. {{#otros}}Ya cotizaron {{otros}} proveedores.{{/otros}} Si cotizás ahora, entrás en la comparativa.
+
+Cotizar ahora: {{url_cotizar}}
+
+¿No tenés alguno de los ítems? Cotizá solo los que tengas: se compara ítem por ítem.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque {{empresa_compradora}} te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

@@ -1,0 +1,32 @@
+OC {{numero}}
+
+Ganaste · Pedido #{{pedido}}
+
+Tenés una orden de compra nueva
+========================
+
+Hola {{nombre}}, {{empresa_compradora}} te compró estos ítems para {{obra}}.
+
+Ítem · Cant. · Precio · Subtotal
+{{#items}}{{item}} · {{cant}} · {{precio}} · {{subtotal}}
+{{/items}}
+Total (sin IVA) · {{total}}
+
+OC · {{numero}}
+
+Entrega · {{entrega}}
+
+Dirección · {{direccion}}
+
+Pago · {{pago}}
+
+Confirmar orden: {{url_oc}} · Descargar PDF: {{url_pdf}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque {{empresa_compradora}} te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

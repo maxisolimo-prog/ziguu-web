@@ -1,0 +1,28 @@
+Facturas
+
+Suite Ziguu · Control de facturas
+
+Encontramos diferencias en una factura
+========================
+
+Ziguu leyó la factura {{factura}} de {{proveedor}} y la comparó con la OC {{oc}}.
+
+Ítem · OC · Factura
+{{#diferencias}}{{item}} {{motivo}} · {{en_oc}} · {{en_factura}}
+{{/diferencias}}
+Diferencia a favor del proveedor · {{monto_dif}}
+
+Antes de pagar
+Podés aprobarla igual, pedir nota de crédito o rechazarla. El proveedor recibe tu respuesta en su portal.
+
+Revisar factura: {{url_factura}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

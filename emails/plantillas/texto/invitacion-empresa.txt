@@ -1,0 +1,30 @@
+Invitación
+
+Te invitaron a Ziguu
+
+Un pedido, muchos proveedores, un ganador por ítem.
+========================
+
+Hola {{nombre}}, {{invitador}} te invitó a sumar a {{empresa}} a Ziguu. Mandás el pedido de la obra a todos tus proveedores por WhatsApp, Ziguu lee cada presupuesto y te muestra cuánto ahorrás comprando lo mejor de cada uno.
+
+150+ ítems por cotización · 10 presupuestos en paralelo · 0 instalaciones para tus proveedores
+
+Tu código de invitación:
+
+{{codigo}}
+
+Activar mi cuenta: {{url_aceptar}}
+
+El código vence el {{vence}} y sirve para una sola empresa.
+
+Si el botón no funciona, copiá este enlace en tu navegador:
+{{url_aceptar}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque {{invitador}} te invitó a Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

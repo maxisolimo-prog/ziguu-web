@@ -1,0 +1,26 @@
+OC 0001-00000871
+
+Facturación
+
+Falta tu factura para cobrar
+========================
+
+Hola Carlos, la OC 0001-00000871 figura entregada pero todavía no tiene factura. Grupo Canter la necesita para programar el pago.
+
+OC · 0001-00000871
+Entregada · 17/12 · remito 0004-00002211
+Total · $ 541.300,00
+
+Cargar factura: https://proveedores.ziguu.com/oc/871/factura
+
+Podés subir el PDF de la factura electrónica: Ziguu la lee y la vincula sola.
+
+Abrir Ziguu: https://proveedores.ziguu.com ·
+Avisos por correo: https://ziguu.com/perfil/avisos ·
+Ayuda: https://ziguu.com/ayuda
+Dejar de recibir este tipo de aviso: https://ziguu.com/perfil/avisos?off=factura-pendiente
+
+Recibís este correo porque Grupo Canter te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

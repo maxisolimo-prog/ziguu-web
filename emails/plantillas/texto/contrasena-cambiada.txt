@@ -1,0 +1,26 @@
+Seguridad
+
+Aviso de seguridad
+
+Cambiaste tu contraseña
+========================
+
+Hola {{nombre}}, la contraseña de tu cuenta de Ziguu se cambió correctamente.
+
+Fecha · {{fecha}}
+Dispositivo · {{dispositivo}}
+Ubicación aproximada · {{ubicacion}}
+
+¿No fuiste vos?
+Bloqueá la cuenta y escribinos: cerramos todas las sesiones abiertas.
+
+No fui yo, bloquear cuenta: {{url_bloquear}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo por una acción en tu cuenta de Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.
