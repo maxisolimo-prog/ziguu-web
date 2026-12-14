@@ -1,0 +1,26 @@
+OC {{numero}}
+
+Facturación
+
+Falta tu factura para cobrar
+========================
+
+Hola {{nombre}}, la OC {{numero}} figura entregada pero todavía no tiene factura. {{empresa_compradora}} la necesita para programar el pago.
+
+OC · {{numero}}
+Entregada · {{entregada}}
+Total · {{total}}
+
+Cargar factura: {{url_factura}}
+
+Podés subir el PDF de la factura electrónica: Ziguu la lee y la vincula sola.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque {{empresa_compradora}} te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

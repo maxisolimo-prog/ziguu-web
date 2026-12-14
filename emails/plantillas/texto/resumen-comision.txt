@@ -1,0 +1,34 @@
+{{mes}}
+
+Resumen de {{mes}}
+
+Vendiste {{vendido}} con Ziguu
+========================
+
+{{ocs}} órdenes de compra · {{clientes}} clientes · {{ganados}} ítems ganados
+
+Ventas por Ziguu · {{vendido}}
+
+Comisión ({{tasa}}) · {{comision}}
+
+Bonificación · {{bonificacion}}
+
+A pagar · {{a_pagar}}
+
+{{#bonificado}}Este mes es sin cargo
+Estás en los meses bonificados: no tenés que pagar nada.
+{{/bonificado}}
+{{^bonificado}}Vence el {{vence}}
+Si no está pagado en los primeros 5 días del mes, se pausa el acceso a pedidos nuevos.
+{{/bonificado}}
+
+Ver detalle: {{url_cuenta}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque tenés cuenta de proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

@@ -1,0 +1,27 @@
+Portal de proveedores
+
+Portal de proveedores
+
+{{empresa_compradora}} quiere comprarte por Ziguu
+========================
+
+Hola {{nombre}}, {{empresa_compradora}} te agregó como proveedor. Desde ahora sus pedidos de cotización te llegan por WhatsApp y por acá, y cotizás desde el celular en minutos.
+
+Razón social · {{razon_social}}
+CUIT · {{cuit}}
+Rubro · {{rubro}}
+
+Ya cargamos tus datos. Solo confirmá y elegí una contraseña.
+
+Activar mi cuenta gratis: {{url_alta}}
+
+Si alguien de tu empresa ya tiene cuenta, te sumamos a esa misma: no se duplica. ¿Los datos no son tuyos? Respondé este correo y lo corregimos.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque {{empresa_compradora}} te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

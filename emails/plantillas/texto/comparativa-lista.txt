@@ -1,0 +1,30 @@
+Pedido #{{pedido}}
+
+{{obra}} · Pedido #{{pedido}}
+
+Tu comparativa está lista
+========================
+
+Cotizaron {{respondieron}} proveedores. Si comprás cada ítem al mejor precio, ahorrás esto contra el mejor proveedor único:
+
+Ahorro estimado
+{{ahorro}} · −{{ahorro_pct}}
+{{total_mejor}} por ítem vs. {{total_unico}} con un solo proveedor
+
+Ganador por ítem
+
+Ítem · Ganador · Precio
+{{#ganadores}}{{item}} · {{proveedor}} · {{precio}}
+{{/ganadores}}
+
+Elegir y generar OC: {{url_pedido}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

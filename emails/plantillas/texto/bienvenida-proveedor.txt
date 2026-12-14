@@ -1,0 +1,33 @@
+Portal de proveedores
+
+Portal de proveedores
+
+Bienvenido, {{razon_social}}
+========================
+
+Hola {{nombre}}, validamos tu CUIT {{cuit}}. Desde tu portal vas a poder:
+
+1
+Cotizar desde el celular
+Te llega el pedido por WhatsApp y correo. Cargás precios o subís tu PDF.
+
+2
+Recibir órdenes de compra
+Las confirmás con un clic y descargás el PDF.
+
+3
+Cargar tus facturas
+Las vinculás a la OC y ves cuándo te pagan.
+
+Entrar a mi portal: {{url_portal}}
+
+Sumá a tus vendedores desde Equipo para que todos reciban los pedidos.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque tenés cuenta de proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

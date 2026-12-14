@@ -1,0 +1,30 @@
+OC {{numero}}
+
+Orden de compra confirmada
+
+{{proveedor}} confirmó tu orden
+========================
+
+OC · {{numero}}
+
+Total · {{total}}
+
+Entrega estimada · {{entrega}}
+
+Lugar · {{obra}}
+
+{{#nota}}Nota de {{proveedor}}
+{{nota}}
+{{/nota}}
+
+Ver la orden: {{url_oc}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

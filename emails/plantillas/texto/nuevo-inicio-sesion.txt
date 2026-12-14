@@ -1,0 +1,23 @@
+Seguridad
+
+Aviso de seguridad
+
+Entraste desde un dispositivo nuevo
+========================
+
+Hola {{nombre}}, detectamos un ingreso a tu cuenta desde un lugar que no conocíamos. Si fuiste vos, no hace falta que hagas nada.
+
+Fecha · {{fecha}}
+Dispositivo · {{dispositivo}}
+Ubicación aproximada · {{ubicacion}}
+
+No fui yo, proteger mi cuenta: {{url_bloquear}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo por una acción en tu cuenta de Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

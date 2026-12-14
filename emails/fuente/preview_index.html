@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Correos transaccionales de Ziguu</title>
-<meta name="description" content="Los 29 correos transaccionales de Ziguu (cuenta, comprador y proveedor) diseñados con la estética de la web, en versión oscura y clara.">
+<meta name="description" content="Los 33 correos transaccionales de Ziguu (cuenta, comprador y proveedor) diseñados con la estética de la web, en versión oscura y clara.">
 <meta name="claude:search" content="Catálogo y vista previa de los correos transaccionales de Ziguu, una plataforma de compras de materiales. Se elige un correo de la lista agrupada por destinatario y se ve renderizado en versión oscura o clara, en escritorio o celular, con su asunto, cuándo se envía y sus variables. Estética oscura con degradé magenta a naranja, como un cliente de correo.">
 <link rel="icon" type="image/png" href="assets/logo-ziguu.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -63,6 +63,9 @@ code,.mono{font-family:'JetBrains Mono',monospace;font-size:12.5px}
 .copy:focus-visible{outline:2px solid #F4802E}
 .note{font-size:12px;color:var(--mut);grid-column:1/-1}
 select{display:none}
+pre{margin:0;padding:28px clamp(16px,4vw,48px);width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.6 'JetBrains Mono',monospace;color:var(--body);background:#0B0509;min-height:600px}
+.phone pre{max-width:390px}
+.box b{color:var(--ink);font-weight:600}
 @media(max-width:1100px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:780px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}select{display:block;width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line)}header{padding:14px 16px}header h1 span{display:none}.phone iframe{width:100%}}
 @media(prefers-reduced-motion:reduce){iframe{transition:none}}
@@ -72,25 +75,26 @@ select{display:none}
 <header>
  <img src="assets/logo-ziguu.png" alt="Ziguu">
  <h1>Correos transaccionales <span>· propuesta de diseño</span></h1>
- <div class="seg" role="group" aria-label="Versión"><button id="t-oscuro" aria-pressed="true">Oscura</button><button id="t-claro" aria-pressed="false">Clara</button></div>
+ <div class="seg" role="group" aria-label="Versión"><button id="t-oscuro" aria-pressed="true">Oscura</button><button id="t-claro" aria-pressed="false">Clara</button><button id="t-texto" aria-pressed="false">Texto</button></div>
  <div class="seg" role="group" aria-label="Pantalla"><button id="v-desk" aria-pressed="true">Escritorio</button><button id="v-phone" aria-pressed="false">Celular</button></div>
 </header>
 <div class="wrap">
  <nav id="nav"></nav>
  <main>
   <div class="hero">
-   <p>Todos los correos que manda Ziguu, con la estética de la web. Elegí uno a la izquierda; arriba cambiás entre la versión oscura (como la web) y la clara, y entre escritorio y celular.</p>
+   <p>Todos los correos que manda Ziguu, con la estética de la web. Elegí uno a la izquierda; arriba cambiás entre la versión oscura (como la web), la clara y la de texto plano, y entre escritorio y celular. A la derecha, cuándo sale cada uno y cómo se agrupa.</p>
    <div class="counts" id="counts"></div>
   </div>
   <select id="sel" aria-label="Elegir correo"></select>
   <section class="mail">
    <div class="inbox"><div class="av"><img src="assets/logo-ziguu.png" alt=""></div>
     <div style="min-width:0"><div class="from">Ziguu <span>&lt;avisos@ziguu.com&gt;</span></div><div class="subj" id="subj"></div><div class="pre" id="pre"></div></div></div>
-   <div class="stage" id="stage"><iframe id="frame" title="Vista previa del correo"></iframe></div>
+   <div class="stage" id="stage"><iframe id="frame" title="Vista previa del correo"></iframe><pre id="txt" hidden></pre></div>
   </section>
   <aside>
    <div class="box"><h3>Para quién</h3><p id="to"></p></div>
    <div class="box"><h3>Cuándo se envía</h3><p id="trig"></p><p style="margin-top:10px"><span class="tag" id="prio"></span></p></div>
+   <div class="box"><h3>Reglas de envío</h3><p><b>Horario:</b> <span id="cuando"></span></p><p id="regla"></p><p id="adj"></p><p id="baja"></p></div>
    <div class="box"><h3>Asunto (plantilla)</h3><p class="mono" id="subjtpl"></p><button class="copy" id="cp">Copiar asunto</button></div>
    <div class="box"><h3>Variables</h3><div class="vars" id="vars"></div></div>
    <div class="box"><h3>Archivo</h3><p class="mono" id="file"></p></div>
@@ -110,25 +114,33 @@ const nav=document.getElementById('nav'),sel=document.getElementById('sel'),fram
 nav.innerHTML=C.groups.map(g=>`<h2>${esc(g)}</h2>`+C.emails.filter(e=>e.actor===g).map(e=>`<a href="#${e.id}" data-id="${e.id}"><span class="dot ${pcls[e.priority]}"></span>${esc(e.name)}<small>${esc(e.subject)}</small></a>`).join('')).join('');
 sel.innerHTML=C.groups.map(g=>`<optgroup label="${esc(g)}">`+C.emails.filter(e=>e.actor===g).map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')+'</optgroup>').join('');
 const n=p=>C.emails.filter(e=>e.priority===p).length;
-document.getElementById('counts').innerHTML=[[C.emails.length,'correos'],[n('Imprescindible'),'imprescindibles'],[n('Recomendado'),'recomendados'],[n('Cuando se active'),'cuando se active la comisión']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+document.getElementById('counts').innerHTML=[[C.emails.length,'correos'],[n('Imprescindible'),'imprescindibles'],[n('Recomendado'),'recomendados'],[n('Cuando se active'),'para cuando se active la comisión']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
 function fit(){try{const d=frame.contentDocument;if(d&&d.body){frame.style.height=Math.max(600,d.documentElement.scrollHeight)+'px'}}catch(e){}}
 frame.addEventListener('load',()=>{fit();setTimeout(fit,400);setTimeout(fit,1200)});
 function show(){
  const e=C.emails.find(x=>x.id===cur)||C.emails[0];cur=e.id;
- frame.src=`emails/${theme}/${e.id}.html`;
+ const txt=document.getElementById('txt'),isT=theme==='texto';
+ frame.hidden=isT;txt.hidden=!isT;
+ if(isT){txt.textContent='Cargando…';fetch(`emails/texto/${e.id}.txt`).then(r=>r.text()).then(t=>{if(cur===e.id)txt.textContent=t}).catch(()=>{txt.textContent='No se pudo cargar el texto.'})}
+ else frame.src=`emails/${theme}/${e.id}.html`;
+ document.getElementById('cuando').textContent=e.cuando;
+ document.getElementById('regla').textContent=e.regla;
+ document.getElementById('adj').textContent=e.adjuntos?'Adjunto: '+e.adjuntos:'';
+ document.getElementById('baja').textContent=e.baja?'Lleva enlace para darse de baja de este aviso.':'Sin enlace de baja (aviso de seguridad u operativo).';
  document.getElementById('subj').textContent=e.subject;
  document.getElementById('pre').textContent=e.preheader;
  document.getElementById('to').textContent=e.to;
  document.getElementById('trig').textContent=e.trigger;
  const pr=document.getElementById('prio');pr.textContent=e.priority;pr.className='tag '+tcls[e.priority];
  document.getElementById('subjtpl').textContent=e.subject_tpl;
- document.getElementById('file').textContent=`emails/plantillas/${theme}/${e.id}.html`;
+ document.getElementById('file').textContent=isT?`emails/plantillas/texto/${e.id}.txt`:`emails/plantillas/${theme}/${e.id}.html`;
  document.getElementById('vars').innerHTML=Object.entries(e.vars).map(([k,v])=>`<div><code>{{${esc(k)}}}</code><span>${esc(v)}</span></div>`).join('');
  nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===cur));
  sel.value=cur;
  document.getElementById('stage').className='stage'+(theme==='claro'?' light':'')+(phone?' phone':'');
  document.getElementById('t-oscuro').setAttribute('aria-pressed',theme==='oscuro');
  document.getElementById('t-claro').setAttribute('aria-pressed',theme==='claro');
+ document.getElementById('t-texto').setAttribute('aria-pressed',theme==='texto');
  document.getElementById('v-desk').setAttribute('aria-pressed',!phone);
  document.getElementById('v-phone').setAttribute('aria-pressed',phone);
  try{localStorage.setItem('zg-theme',theme);localStorage.setItem('zg-phone',phone?'1':'0')}catch(e){}
@@ -138,6 +150,7 @@ window.addEventListener('hashchange',route);
 sel.addEventListener('change',()=>{location.hash=sel.value});
 document.getElementById('t-oscuro').onclick=()=>{theme='oscuro';show()};
 document.getElementById('t-claro').onclick=()=>{theme='claro';show()};
+document.getElementById('t-texto').onclick=()=>{theme='texto';show()};
 document.getElementById('v-desk').onclick=()=>{phone=false;show()};
 document.getElementById('v-phone').onclick=()=>{phone=true;show()};
 document.getElementById('cp').onclick=async()=>{const b=document.getElementById('cp');try{await navigator.clipboard.writeText(document.getElementById('subjtpl').textContent);b.textContent='Copiado'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar asunto',1500)};

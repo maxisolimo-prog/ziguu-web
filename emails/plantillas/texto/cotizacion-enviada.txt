@@ -1,0 +1,29 @@
+Pedido #{{pedido}}
+
+Cotización enviada
+
+Tu cotización ya está en la comparativa
+========================
+
+{{empresa_compradora}} la va a ver junto con las demás. Te avisamos apenas haya resultado.
+
+Pedido · #{{pedido}} · {{obra}}
+
+Ítems cotizados · {{items_cotizados}} de {{items_total}}
+
+Total · {{total}}
+
+Validez · {{validez}}
+
+Ver o modificar: {{url_cotizacion}}
+
+Podés mejorar tu precio hasta el {{cierre}}.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque {{empresa_compradora}} te tiene como proveedor en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

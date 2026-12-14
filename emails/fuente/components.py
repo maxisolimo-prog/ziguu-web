@@ -73,11 +73,22 @@ def spacer(h=8):
     return '<div style="height:' + str(h) + 'px;line-height:' + str(h) + 'px;font-size:0">&nbsp;</div>'
 
 
+def _vml_width(label):
+    return 64 + int(len(label.replace('{{', '').replace('}}', '')) * 9.2) + 20
+
+
 def button(label, url, secondary=None):
-    out = ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 8px"><tr>'
+    w = _vml_width(label)
+    # Outlook de Windows no entiende border-radius ni degradés: le damos un botón VML redondeado de color sólido.
+    out = ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 8px"><tr><td>'
+           '<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="' + url + '" '
+           'style="height:46px;v-text-anchor:middle;width:' + str(w) + 'px" arcsize="50%" stroke="f" fillcolor="#EF4141"><w:anchorlock/>'
+           '<center style="color:#12090F;font-family:Arial,sans-serif;font-size:16px;font-weight:bold">' + label + ' &rarr;</center></v:roundrect><![endif]-->'
+           '<!--[if !mso]><!--><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
            '<td align="center" bgcolor="#EF4141" style="border-radius:999px;background:#EF4141;background-image:' + GRAD + '">'
            '<a href="' + url + '" style="display:inline-block;padding:15px 30px;font-family:' + F_DISPLAY + ';font-size:16px;'
-           'font-weight:600;line-height:1;color:#12090F;text-decoration:none;border-radius:999px">' + label + ' &rarr;</a></td>')
+           'font-weight:600;line-height:1;color:#12090F;text-decoration:none;border-radius:999px">' + label + ' &rarr;</a></td></tr></table><!--<![endif]-->'
+           '</td>')
     if secondary:
         out += ('<td width="10" style="font-size:0">&nbsp;</td><td align="center" class="z-line" style="border:1px solid @@line@@;border-radius:999px">'
                 '<a href="' + secondary[1] + '" class="z-btn2" style="display:inline-block;padding:14px 22px;font-family:' + F_DISPLAY + ';'
@@ -206,9 +217,28 @@ def quote(author, text):
                  '<p class="z-ink" style="margin:0;font-family:' + F_BODY + ';font-size:15px;line-height:1.6;color:@@ink@@">' + text + '</p>')
 
 
+BAJA = ('<br><a href="{{url_baja}}" class="z-muted" style="color:@@muted@@;text-decoration:underline">'
+        'Dejar de recibir este tipo de aviso</a>')
+
+
+def network(title, section, note):
+    """Bloque 'En la red': datos agregados y anónimos de todas las empresas de Ziguu."""
+    rows = ('{{#' + section + '}}<tr><td class="z-line z-ink" style="padding:9px 0;border-top:1px solid @@line@@;font-family:' + F_BODY +
+            ';font-size:14px;color:@@ink@@">{{label}}</td><td class="z-line z-ink" align="right" style="padding:9px 0;border-top:1px solid @@line@@;'
+            'font-family:' + F_MONO + ';font-size:14px;font-weight:600;color:@@ink@@;white-space:nowrap">{{valor}}</td></tr>{{/' + section + '}}')
+    inner = ('<p class="z-kicker" style="margin:0 0 4px;font-family:' + F_BODY + ';font-size:12px;font-weight:600;letter-spacing:.04em;color:@@kicker@@">EN LA RED ZIGUU</p>'
+             '<p class="z-ink" style="margin:0 0 8px;font-family:' + F_DISPLAY + ';font-size:17px;font-weight:600;color:@@ink@@">' + title + '</p>'
+             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table>'
+             '<p class="z-muted" style="margin:10px 0 0;font-family:' + F_BODY + ';font-size:12px;line-height:1.5;color:@@muted@@">' + note + '</p>')
+    return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px">'
+            '<tr><td height="3" bgcolor="#EF4141" style="height:3px;background:#EF4141;background-image:' + GRAD + ';font-size:0;line-height:0;border-radius:14px 14px 0 0">&nbsp;</td></tr>'
+            '<tr><td class="z-card2" style="padding:18px 22px;background:@@card2@@;border:1px solid @@line@@;border-top:0;border-radius:0 0 14px 14px">'
+            + inner + '</td></tr></table>')
+
+
 # ---------- layout base ----------
 
-def layout(pal, subject, preheader, tag, body, reason):
+def layout(pal, subject, preheader, tag, body, reason, baja=True):
     """Envoltorio común: header con logo, tarjeta con línea degradé, pie."""
     css = """
 body{margin:0;padding:0;width:100% !important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
@@ -231,7 +261,7 @@ a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !importa
         css += DARK_OVERRIDE
     scheme = "dark" if pal == "oscuro" else "light dark"
     html = """<!DOCTYPE html>
-<html lang="es-AR" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<html lang="es-AR" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -267,7 +297,7 @@ BODY
  <p class="z-muted" style="margin:0 0 10px;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.6;color:@@muted@@">
   <a href="{{url_app}}" class="z-muted" style="color:@@muted@@;text-decoration:underline">Abrir Ziguu</a> &nbsp;·&nbsp;
   <a href="{{url_preferencias}}" class="z-muted" style="color:@@muted@@;text-decoration:underline">Avisos por correo</a> &nbsp;·&nbsp;
-  <a href="{{url_ayuda}}" class="z-muted" style="color:@@muted@@;text-decoration:underline">Ayuda</a>
+  <a href="{{url_ayuda}}" class="z-muted" style="color:@@muted@@;text-decoration:underline">Ayuda</a>BAJA
  </p>
  <p class="z-muted" style="margin:0 0 10px;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.6;color:@@muted@@">REASON</p>
  <p class="z-muted" style="margin:0;font-family:'Space Grotesk',Arial,sans-serif;font-size:12px;line-height:1.6;color:@@muted@@">Ziguu · Un pedido, muchos proveedores, un ganador por ítem.<br>Un producto de temacy.</p>
@@ -280,6 +310,6 @@ BODY
 </html>
 """
     for k, v in [("SCHEME", scheme), ("SUBJECT", subject), ("CSS", css), ("PREHEADER", preheader), ("TAG", tag),
-                 ("GRADLINE", gradline(4)), ("BODY", body), ("REASON", reason)]:
+                 ("GRADLINE", gradline(4)), ("BAJA", BAJA if baja else ""), ("BODY", body), ("REASON", reason)]:
         html = html.replace(k, v)
     return resolve(html, pal)

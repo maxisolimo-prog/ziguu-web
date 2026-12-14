@@ -1,0 +1,27 @@
+Pedido #{{pedido}}
+
+{{obra}} · Pedido #{{pedido}}
+
+Listo, tus órdenes de compra salieron
+========================
+
+Le avisamos a cada proveedor y ya pueden verlas y confirmarlas en su portal.
+
+OC · Proveedor · Total
+{{#ocs}}{{numero}} · {{proveedor}} · {{total}}
+{{/ocs}}
+Total · {{total}}
+
+Ahorro de esta compra
+{{ahorro}}
+
+Ver órdenes de compra: {{url_ocs}} · Excel para Bejerman: {{url_excel}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

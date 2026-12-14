@@ -1,0 +1,21 @@
+Pedido #{{pedido}}
+
+Consulta · Pedido #{{pedido}}
+
+Tenés un mensaje nuevo
+========================
+
+{{autor}} · {{empresa_autor}} · {{fecha}}
+{{mensaje}}
+
+Responder: {{url_conversacion}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque participás del Pedido #{{pedido}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

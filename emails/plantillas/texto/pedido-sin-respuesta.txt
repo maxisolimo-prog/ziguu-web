@@ -1,0 +1,24 @@
+Pedido #{{pedido}}
+
+{{obra}} · Pedido #{{pedido}}
+
+Faltan {{faltan}} cotizaciones
+========================
+
+El pedido cierra {{cierre}}. Más cotizaciones, más chances de ahorrar. Estos proveedores todavía no respondieron:
+
+Proveedor · Visto · Enviado
+{{#pendientes}}{{proveedor}} · {{visto}} · {{enviado}}
+{{/pendientes}}
+
+Reenviar por WhatsApp: {{url_reenviar}} · Extender plazo: {{url_extender}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

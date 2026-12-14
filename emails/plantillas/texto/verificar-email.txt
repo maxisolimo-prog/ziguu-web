@@ -1,0 +1,25 @@
+Verificación
+
+Confirmá tu correo
+
+Tu código de verificación
+========================
+
+Hola {{nombre}}, ingresá este código en Ziguu para confirmar que {{email}} es tuyo. Así podés recuperar tu cuenta si algún día olvidás la contraseña.
+
+{{codigo}}
+
+También podés confirmar con un clic:
+
+Confirmar mi correo: {{url_verificar}}
+
+El código vence en 15 minutos. Si no fuiste vos, ignorá este correo.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo por una acción en tu cuenta de Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

@@ -1,0 +1,27 @@
+OC {{numero}}
+
+{{obra}} · Pedido #{{pedido}}
+
+{{proveedor}} {{accion}} tu orden
+========================
+
+Motivo de {{proveedor}}
+{{motivo}}
+
+Ítem · Pediste · Propone
+{{#cambios}}{{item}} · {{antes}} · {{ahora}}
+{{/cambios}}
+
+Tenés una alternativa
+En la comparativa el siguiente mejor precio es de {{siguiente}} ({{diferencia}} más). Podés pasarle la OC con un clic.
+
+Aceptar cambios: {{url_aceptar}} · Pasar a {{siguiente}}: {{url_reasignar}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

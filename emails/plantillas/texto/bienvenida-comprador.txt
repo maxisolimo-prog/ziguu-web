@@ -1,0 +1,33 @@
+Bienvenida
+
+Ya estás adentro
+
+Tu primera compra con ahorro, en tres pasos
+========================
+
+Hola {{nombre}}, {{empresa}} ya tiene Ziguu. Esto es todo lo que necesitás para empezar:
+
+1
+Cargá tus proveedores
+Importalos desde un Excel o sumalos uno por uno. Ellos no instalan nada.
+
+2
+Armá el pedido de la obra
+Subí la lista de materiales o escribila. Ziguu la manda por WhatsApp a todos.
+
+3
+Elegí un ganador por ítem
+Ziguu lee cada presupuesto, arma la comparativa y te muestra cuánto ahorrás.
+
+Crear mi primer pedido: {{url_nuevo_pedido}}
+
+¿Querés que lo armemos juntos? Respondé este correo y te ayudamos con tu primer pedido.
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

@@ -1,0 +1,28 @@
+Facturas
+
+Suite Ziguu · Control de facturas
+
+Encontramos diferencias en una factura
+========================
+
+Ziguu leyó la factura A 0003-00012345 de Aceros Centro y la comparó con la OC 0001-00000870.
+
+Ítem · OC · Factura
+Hierro 8 mm × 12 m Precio unitario · $ 7.950 · $ 8.130
+Alambre negro 17 No está en la OC · — · $ 240
+Diferencia a favor del proveedor · $ 21.840
+
+Antes de pagar
+Podés aprobarla igual, pedir nota de crédito o rechazarla. El proveedor recibe tu respuesta en su portal.
+
+Revisar factura: https://ziguu.com/facturas/12345
+
+Abrir Ziguu: https://ziguu.com ·
+Avisos por correo: https://ziguu.com/perfil/avisos ·
+Ayuda: https://ziguu.com/ayuda
+Dejar de recibir este tipo de aviso: https://ziguu.com/perfil/avisos?off=factura-con-diferencias
+
+Recibís este correo porque sos parte del equipo de compras de Grupo Canter en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

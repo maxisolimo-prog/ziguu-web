@@ -1,0 +1,26 @@
+Pedido #{{pedido}}
+
+{{obra}} · Pedido #{{pedido}}
+
+{{proveedor}} cotizó tu pedido
+========================
+
+Cotizó {{items_cotizados}} de {{items_total}} ítems por {{total_proveedor}}. {{#ganando}}Ya es el mejor precio en {{ganando}} ítems.{{/ganando}}
+
+{{respondieron}} de {{invitados}} proveedores respondieron
+
+Ahorro hasta ahora vs. mejor proveedor único
+{{ahorro_parcial}}
+Se actualiza con cada cotización nueva.
+
+Ver la comparativa: {{url_pedido}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.

@@ -1,0 +1,28 @@
+Acopios
+
+Acopios · {{obra}}
+
+Tu acopio de {{material}} se está terminando
+========================
+
+Queda {{pct}}% · {{saldo}} de {{total}}
+
+Proveedor · {{proveedor}}
+
+Retirado · {{retirado}}
+
+Último retiro · {{ultimo}}
+
+Vence el acopio · {{vence}}
+
+Cotizar reposición: {{url_cotizar}} · Ver acopio: {{url_acopio}}
+
+Abrir Ziguu: {{url_app}} ·
+Avisos por correo: {{url_preferencias}} ·
+Ayuda: {{url_ayuda}}
+Dejar de recibir este tipo de aviso: {{url_baja}}
+
+Recibís este correo porque sos parte del equipo de compras de {{empresa}} en Ziguu.
+
+Ziguu · Un pedido, muchos proveedores, un ganador por ítem.
+Un producto de temacy.
