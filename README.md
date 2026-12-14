@@ -12,7 +12,7 @@ Para verla en local: `python3 -m http.server` y abrir http://localhost:8000.
 
 En el `<head>` de `index.html`:
 
-1. **URL absolutas**: `og:url`, `og:image`, `twitter:image` y `<link rel="canonical">` apuntan hoy a `https://web.temacy.com/ziguu/`. Cambialas por la URL final (la imagen OG tiene que ser una URL absoluta para que WhatsApp/LinkedIn la muestren).
+1. **URL absolutas**: `og:url`, `og:image` y `<link rel="canonical">` apuntan hoy a `https://web.temacy.com/ziguu/`. Cambialas por la URL final (la imagen OG tiene que ser una URL absoluta para que WhatsApp/LinkedIn la muestren).
 2. **Indexación**: tiene `<meta name="robots" content="noindex">`. Sacalo cuando quieras que Google la indexe.
 
 Ya incluye favicon (`img/favicon.png`, `img/apple-touch-icon.png`), meta description e imagen para compartir (`img/og-image.jpg`, 1200×630). Mantenelos siempre.
