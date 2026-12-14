@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correos transaccionales de Ziguu</title>
+<meta name="description" content="Los 29 correos transaccionales de Ziguu (cuenta, comprador y proveedor) diseñados con la estética de la web, en versión oscura y clara.">
+<meta name="claude:search" content="Catálogo y vista previa de los correos transaccionales de Ziguu, una plataforma de compras de materiales. Se elige un correo de la lista agrupada por destinatario y se ve renderizado en versión oscura o clara, en escritorio o celular, con su asunto, cuándo se envía y sus variables. Estética oscura con degradé magenta a naranja, como un cliente de correo.">
+<link rel="icon" type="image/png" href="assets/logo-ziguu.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#12090F;--card:#1D1017;--card2:#26161F;--line:#3A2730;--ink:#F4F1E8;--body:#D6D0C6;--mut:#A0949A;--g:linear-gradient(90deg,#E62A64,#EF4141,#F4802E)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(18,9,15,.92);backdrop-filter:blur(10px);z-index:5}
+header img{height:34px}
+header h1{font:600 20px/1.2 'Space Grotesk',sans-serif;margin:0;flex:1}
+header h1 span{color:var(--mut);font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font:500 14px 'Space Grotesk',sans-serif;color:var(--body);min-height:20px}
+.seg button[aria-pressed=true]{background:var(--g);color:#12090F}
+.seg button:focus-visible{outline:2px solid #F4802E}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 71px)}
+nav{border-right:1px solid var(--line);padding:18px 12px 40px;overflow-y:auto;max-height:calc(100vh - 71px);position:sticky;top:71px}
+nav h2{font:600 12px 'Space Grotesk',sans-serif;color:var(--mut);margin:18px 12px 8px;letter-spacing:.04em}
+nav h2:first-child{margin-top:4px}
+nav a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--body);font-size:14px}
+nav a small{display:block;color:var(--mut);font-size:12px}
+nav a:hover{background:var(--card)}
+nav a[aria-current=true]{background:var(--card2);color:var(--ink);box-shadow:inset 3px 0 0 #EF4141}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.p0{background:#EF4141}.p1{background:#F4802E}.p2{background:#6B5E64}
+main{padding:28px clamp(16px,3vw,40px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.hero{grid-column:1/-1;display:flex;gap:28px;flex-wrap:wrap;align-items:end;justify-content:space-between}
+.hero p{margin:0;color:var(--body);max-width:640px}
+.counts{display:flex;gap:10px;flex-wrap:wrap}
+.counts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.counts b{display:block;font:600 22px 'JetBrains Mono',monospace}
+.counts span{font-size:12px;color:var(--mut)}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.inbox{display:flex;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;background:#12090F;display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.av img{width:30px}
+.inbox .from{font-weight:600;font-size:14px}.inbox .from span{color:var(--mut);font-weight:400}
+.inbox .subj{font:600 16px/1.35 'Space Grotesk',sans-serif;margin:2px 0}
+.inbox .pre{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{display:flex;justify-content:center;background:#0B0509;padding:0}
+.stage.light{background:#E9E4D8}
+iframe{border:0;width:100%;max-width:100%;height:1200px;display:block;background:transparent;transition:width .2s}
+.phone iframe{width:390px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+aside{display:grid;gap:16px;position:sticky;top:96px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box h3{font:600 13px 'Space Grotesk',sans-serif;color:var(--mut);margin:0 0 8px}
+.box p{margin:0 0 4px;color:var(--body);font-size:14px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#12090F;background:var(--g)}
+.tag.t1{background:#F4802E}.tag.t2{background:#6B5E64;color:var(--ink)}
+code,.mono{font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.vars{display:grid;gap:6px;max-height:320px;overflow:auto}
+.vars div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:13px;border-top:1px solid var(--line);padding-top:6px}
+.vars code{color:#F4802E;overflow-wrap:anywhere}.vars span{color:var(--body)}
+.copy{all:unset;cursor:pointer;font:500 13px 'Space Grotesk',sans-serif;border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-top:10px}
+.copy:focus-visible{outline:2px solid #F4802E}
+.note{font-size:12px;color:var(--mut);grid-column:1/-1}
+select{display:none}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:780px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}select{display:block;width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line)}header{padding:14px 16px}header h1 span{display:none}.phone iframe{width:100%}}
+@media(prefers-reduced-motion:reduce){iframe{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <img src="assets/logo-ziguu.png" alt="Ziguu">
+ <h1>Correos transaccionales <span>· propuesta de diseño</span></h1>
+ <div class="seg" role="group" aria-label="Versión"><button id="t-oscuro" aria-pressed="true">Oscura</button><button id="t-claro" aria-pressed="false">Clara</button></div>
+ <div class="seg" role="group" aria-label="Pantalla"><button id="v-desk" aria-pressed="true">Escritorio</button><button id="v-phone" aria-pressed="false">Celular</button></div>
+</header>
+<div class="wrap">
+ <nav id="nav"></nav>
+ <main>
+  <div class="hero">
+   <p>Todos los correos que manda Ziguu, con la estética de la web. Elegí uno a la izquierda; arriba cambiás entre la versión oscura (como la web) y la clara, y entre escritorio y celular.</p>
+   <div class="counts" id="counts"></div>
+  </div>
+  <select id="sel" aria-label="Elegir correo"></select>
+  <section class="mail">
+   <div class="inbox"><div class="av"><img src="assets/logo-ziguu.png" alt=""></div>
+    <div style="min-width:0"><div class="from">Ziguu <span>&lt;avisos@ziguu.com&gt;</span></div><div class="subj" id="subj"></div><div class="pre" id="pre"></div></div></div>
+   <div class="stage" id="stage"><iframe id="frame" title="Vista previa del correo"></iframe></div>
+  </section>
+  <aside>
+   <div class="box"><h3>Para quién</h3><p id="to"></p></div>
+   <div class="box"><h3>Cuándo se envía</h3><p id="trig"></p><p style="margin-top:10px"><span class="tag" id="prio"></span></p></div>
+   <div class="box"><h3>Asunto (plantilla)</h3><p class="mono" id="subjtpl"></p><button class="copy" id="cp">Copiar asunto</button></div>
+   <div class="box"><h3>Variables</h3><div class="vars" id="vars"></div></div>
+   <div class="box"><h3>Archivo</h3><p class="mono" id="file"></p></div>
+  </aside>
+  <p class="note">Nombres, montos y proveedores son de ejemplo.</p>
+ </main>
+</div>
+<script>
+{
+const C=__CATALOG__;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pcls={"Imprescindible":"p0","Recomendado":"p1","Cuando se active":"p2"};
+const tcls={"Imprescindible":"","Recomendado":"t1","Cuando se active":"t2"};
+let theme='oscuro',phone=false,cur=C.emails[0].id;
+try{theme=localStorage.getItem('zg-theme')||theme;phone=localStorage.getItem('zg-phone')==='1'}catch(e){}
+const nav=document.getElementById('nav'),sel=document.getElementById('sel'),frame=document.getElementById('frame');
+nav.innerHTML=C.groups.map(g=>`<h2>${esc(g)}</h2>`+C.emails.filter(e=>e.actor===g).map(e=>`<a href="#${e.id}" data-id="${e.id}"><span class="dot ${pcls[e.priority]}"></span>${esc(e.name)}<small>${esc(e.subject)}</small></a>`).join('')).join('');
+sel.innerHTML=C.groups.map(g=>`<optgroup label="${esc(g)}">`+C.emails.filter(e=>e.actor===g).map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')+'</optgroup>').join('');
+const n=p=>C.emails.filter(e=>e.priority===p).length;
+document.getElementById('counts').innerHTML=[[C.emails.length,'correos'],[n('Imprescindible'),'imprescindibles'],[n('Recomendado'),'recomendados'],[n('Cuando se active'),'cuando se active la comisión']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+function fit(){try{const d=frame.contentDocument;if(d&&d.body){frame.style.height=Math.max(600,d.documentElement.scrollHeight)+'px'}}catch(e){}}
+frame.addEventListener('load',()=>{fit();setTimeout(fit,400);setTimeout(fit,1200)});
+function show(){
+ const e=C.emails.find(x=>x.id===cur)||C.emails[0];cur=e.id;
+ frame.src=`emails/${theme}/${e.id}.html`;
+ document.getElementById('subj').textContent=e.subject;
+ document.getElementById('pre').textContent=e.preheader;
+ document.getElementById('to').textContent=e.to;
+ document.getElementById('trig').textContent=e.trigger;
+ const pr=document.getElementById('prio');pr.textContent=e.priority;pr.className='tag '+tcls[e.priority];
+ document.getElementById('subjtpl').textContent=e.subject_tpl;
+ document.getElementById('file').textContent=`emails/plantillas/${theme}/${e.id}.html`;
+ document.getElementById('vars').innerHTML=Object.entries(e.vars).map(([k,v])=>`<div><code>{{${esc(k)}}}</code><span>${esc(v)}</span></div>`).join('');
+ nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===cur));
+ sel.value=cur;
+ document.getElementById('stage').className='stage'+(theme==='claro'?' light':'')+(phone?' phone':'');
+ document.getElementById('t-oscuro').setAttribute('aria-pressed',theme==='oscuro');
+ document.getElementById('t-claro').setAttribute('aria-pressed',theme==='claro');
+ document.getElementById('v-desk').setAttribute('aria-pressed',!phone);
+ document.getElementById('v-phone').setAttribute('aria-pressed',phone);
+ try{localStorage.setItem('zg-theme',theme);localStorage.setItem('zg-phone',phone?'1':'0')}catch(e){}
+}
+function route(){const h=location.hash.slice(1);if(C.emails.some(e=>e.id===h))cur=h;show()}
+window.addEventListener('hashchange',route);
+sel.addEventListener('change',()=>{location.hash=sel.value});
+document.getElementById('t-oscuro').onclick=()=>{theme='oscuro';show()};
+document.getElementById('t-claro').onclick=()=>{theme='claro';show()};
+document.getElementById('v-desk').onclick=()=>{phone=false;show()};
+document.getElementById('v-phone').onclick=()=>{phone=true;show()};
+document.getElementById('cp').onclick=async()=>{const b=document.getElementById('cp');try{await navigator.clipboard.writeText(document.getElementById('subjtpl').textContent);b.textContent='Copiado'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar asunto',1500)};
+route();
+}
+</script>
+</body>
+</html>

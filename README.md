@@ -21,3 +21,7 @@ Ya incluye favicon (`img/favicon.png`, `img/apple-touch-icon.png`), meta descrip
 
 - Las fuentes (Space Grotesk, Inter, JetBrains Mono) se cargan desde Google Fonts.
 - Versión actual publicada en https://web.temacy.com/ziguu/ (repo `SoyMatiLucero/temacy-webs`, carpeta `ziguu/`).
+
+## Correos transaccionales
+
+Las plantillas de correo de la app están en `emails/` (ver `emails/README.md`). No forman parte de la landing: si subís la carpeta al hosting, podés excluir `emails/`.
