@@ -68,7 +68,12 @@ h1{font-size:44px !important}
 h2{font-size:34px !important}
 #top{padding-bottom:180px !important}
 #top>div{padding-top:64px !important}
-#top nav a:not(.gbtn){display:none}
+#top nav a:not(.gbtn):not(.ingresar){display:none}
+#top header{flex-wrap:nowrap !important;padding:8px 8px 8px 16px !important}
+#top nav{flex-wrap:nowrap !important;gap:8px !important}
+#top nav a.ingresar{padding:9px 12px !important;font-size:14px;gap:6px !important}
+#top nav .ac-t{display:none}
+#top nav a.gbtn{padding:10px 14px !important;font-size:14px;white-space:nowrap}
 #demo h2{font-size:40px !important}
 section{padding-left:18px !important;padding-right:18px !important}
 .gborder{padding:32px 22px !important}
@@ -99,6 +104,7 @@ table.mono{min-width:600px !important;font-size:12px !important}
 <a href="#ahorro" style="text-decoration:none">Ahorro</a>
 <a href="#red" style="text-decoration:none">La red</a>
 <a href="#proveedores" style="text-decoration:none">Proveedores</a>
+<a href="https://app.ziguu.com/" class="ingresar" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;padding:11px 20px;border-radius:12px;border:1px solid rgba(244,241,232,.3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Acceso<span class="ac-t"> clientes</span></a>
 <a href="registro.html" style="text-decoration:none;font-weight:600">Crear cuenta</a>
 <a href="#demo" class="gbtn" style="text-decoration:none;color:#12090F;font-weight:600;padding:12px 22px;border-radius:999px">Pedí una demo</a>
 </nav>
