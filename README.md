@@ -13,7 +13,7 @@ Para verla en local: `python3 -m http.server` y abrir http://localhost:8000.
 - Acceso de clientes: el botón "Ingresar" (nav de `index.html`) y "¿Ya tenés cuenta? Ingresá" (`registro.html`) apuntan a `https://app.ziguu.com/`. Si el login de la app queda en otra URL, cambiala en esos dos lugares.
 
 - URL final: `https://ziguu.com/`. `og:url`, `og:image` y `<link rel="canonical">` ya apuntan ahí (la imagen OG tiene que ser URL absoluta para que WhatsApp/LinkedIn la muestren).
-- Indexación: `index.html` y `registro.html` se indexan; `bases.html` sigue con `noindex` mientras sea borrador.
+- Indexación: `index.html` y `privacidad.html` se indexan. `registro.html` tiene `noindex` y está fuera del sitemap mientras el alta no funcione: al activarla, sacar el `noindex` y volver a sumarla a `sitemap.xml`. `bases.html` sigue con `noindex` mientras sea borrador.
 - `robots.txt` y `sitemap.xml` en la raíz (URLs absolutas a ziguu.com). Cuando se agregue una página pública, sumala al sitemap.
 - Google Analytics 4: propiedad "Ziguu web", ID de medición `G-6KY134D99F`, en el `<head>` de cada página. Toda página nueva lleva el mismo bloque. `registro.html` manda el evento `sign_up` (con `rol`, sin datos personales) cuando la cuenta se crea.
 - Search Console: propiedad de dominio `ziguu.com`, se verifica con un registro TXT en el DNS (Route 53), no con meta tag. Después de verificar, enviar `https://ziguu.com/sitemap.xml`.
