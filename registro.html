@@ -2,6 +2,14 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics 4 (propiedad "Ziguu web", flujo ziguu.com) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6KY134D99F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6KY134D99F');
+</script>
 <title>Crear cuenta · Ziguu</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Creá tu cuenta en Ziguu: pedí cotizaciones a todos tus proveedores por WhatsApp y comprá cada ítem al mejor precio. Si sos proveedor, recibí pedidos de más obras.">
@@ -11,14 +19,13 @@
 <meta property="og:site_name" content="Ziguu">
 <meta property="og:title" content="Creá tu cuenta en Ziguu">
 <meta property="og:description" content="Un pedido, muchos proveedores, un ganador por ítem. Compradores y proveedores de materiales de construcción.">
-<meta property="og:image" content="https://web.temacy.com/ziguu/img/og-image.jpg">
+<meta property="og:image" content="https://ziguu.com/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://web.temacy.com/ziguu/registro.html">
+<meta property="og:url" content="https://ziguu.com/registro.html">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://web.temacy.com/ziguu/registro.html">
+<link rel="canonical" href="https://ziguu.com/registro.html">
 <meta name="theme-color" content="#12090F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -244,7 +251,7 @@ input.fld[aria-invalid="true"]{border-color:#EF4141}
     fetch(C.ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(datos) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (res.ok && res.j.redirect) { location.href = res.j.redirect; return; }
+        if (res.ok && res.j.redirect) { var ir = function () { location.href = res.j.redirect; }; if (window.gtag) { gtag('event', 'sign_up', { method: 'web', rol: rol, event_callback: ir, event_timeout: 1500 }); } else { ir(); } return; }
         msg('bad', esc(res.j.mensaje || 'No pudimos crear la cuenta. Revisá los datos y probá de nuevo.'));
         if (window.turnstile) window.turnstile.reset();
         btn.disabled = false;
