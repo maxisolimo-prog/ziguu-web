@@ -23,7 +23,7 @@ Para verla en local: `python3 -m http.server` y abrir http://localhost:8000.
 - Enlaces al inicio: desde las otras páginas se enlaza a `./`, no a `index.html`, para no tener dos URLs de la home.
 - `404.html`: página de error con `noindex`. Es la única con rutas que empiezan con `/`, porque se sirve en cualquier URL. En el servidor se muestra para los `.html` que no existen; el resto de las rutas redirige a `app.ziguu.com`.
 
-Ya incluye favicon (`img/favicon.png`, `img/apple-touch-icon.png` de 180×180), meta description e imagen para compartir (`img/og-image.jpg`, 1200×630). Mantenelos siempre.
+Ya incluye favicon (`img/favicon.png`, `img/apple-touch-icon.png`), meta description e imagen para compartir (`img/og-image.jpg`, 1200×630). Mantenelos siempre.
 
 ### Imágenes
 
