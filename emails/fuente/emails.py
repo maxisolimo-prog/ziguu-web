@@ -87,7 +87,7 @@ E.append(dict(
     body=[
         kicker("Confirmá tu correo"),
         h1("Tu código de verificación"),
-        p("Hola {{nombre}}, ingresá este código en Ziguu para confirmar que <strong>{{email}}</strong> es tuyo. Así podés recuperar tu cuenta si algún día olvidás la contraseña."),
+        p("Hola {{nombre}}, ingresá este código en Ziguu para confirmar que <a href='mailto:{{email}}' style='color:@@ink@@;text-decoration:none;font-weight:600' class='z-ink'>{{email}}</a> es tuyo. Así podés recuperar tu cuenta si algún día olvidás la contraseña."),
         code("{{codigo}}"),
         p("También podés confirmar con un clic:", size=14, muted=True, mb=8),
         button("Confirmar mi correo", "{{url_verificar}}"),
@@ -102,7 +102,7 @@ E.append(dict(
     id="bienvenida-comprador", actor="Cuenta y acceso", name="Bienvenida (comprador)", priority=IMP,
     to="Comprador que terminó el alta",
     trigger="Primer ingreso / alta completa de una empresa compradora.",
-    subject="Bienvenido a Ziguu, {{nombre}}",
+    subject="{{nombre}}, te damos la bienvenida a Ziguu",
     preheader="Tres pasos para tu primera compra con ahorro.",
     tag="Bienvenida", reason=R_COMPRA,
     body=[
@@ -132,7 +132,7 @@ E.append(dict(
     body=[
         kicker("Recuperar acceso"),
         h1("¿Olvidaste tu contraseña?"),
-        p("Hola {{nombre}}, recibimos un pedido para restablecer la contraseña de <strong>{{email}}</strong>. Tocá el botón y elegí una nueva."),
+        p("Hola {{nombre}}, recibimos un pedido para restablecer la contraseña de <a href='mailto:{{email}}' style='color:@@ink@@;text-decoration:none;font-weight:600' class='z-ink'>{{email}}</a>. Tocá el botón y elegí una nueva."),
         button("Elegir nueva contraseña", "{{url_reset}}"),
         spacer(12),
         alert("info", "¿No fuiste vos?", "Ignorá este correo: tu contraseña no cambia. El enlace vence en 60 minutos y se usa una sola vez."),
@@ -588,7 +588,7 @@ E.append(dict(
     tag="Portal de proveedores", reason=R_PROV2,
     body=[
         kicker("Portal de proveedores"),
-        h1("Bienvenido, {{razon_social}}"),
+        h1("{{razon_social}} ya está en Ziguu"),
         p("Hola {{nombre}}, validamos tu CUIT <span style=\"font-family:" + F_MONO + "\">{{cuit}}</span>. Desde tu portal vas a poder:"),
         steps([
             ("Cotizar desde el celular", "Te llega el pedido por WhatsApp y correo. Cargás precios o subís tu PDF."),

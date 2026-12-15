@@ -5,7 +5,7 @@ Confirmá tu correo
 Tu código de verificación
 ========================
 
-Hola {{nombre}}, ingresá este código en Ziguu para confirmar que {{email}} es tuyo. Así podés recuperar tu cuenta si algún día olvidás la contraseña.
+Hola {{nombre}}, ingresá este código en Ziguu para confirmar que {{email}}: mailto:{{email}} es tuyo. Así podés recuperar tu cuenta si algún día olvidás la contraseña.
 
 {{codigo}}
 

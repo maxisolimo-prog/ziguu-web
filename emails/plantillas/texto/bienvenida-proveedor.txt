@@ -2,7 +2,7 @@ Portal de proveedores
 
 Portal de proveedores
 
-Bienvenido, {{razon_social}}
+{{razon_social}} ya está en Ziguu
 ========================
 
 Hola {{nombre}}, validamos tu CUIT {{cuit}}. Desde tu portal vas a poder:
