@@ -399,11 +399,34 @@ table.mono{min-width:600px !important;font-size:12px !important}
 <section id="demo" class="bg-gruas" style="padding:150px 24px 130px;text-align:center">
 <h2 style="margin:0 auto;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:60px;line-height:1.04;max-width:820px;letter-spacing:-.02em">Tu próxima compra, <span class="gt">ítem por ítem.</span></h2>
 <p style="margin:22px auto 0;font-size:20px;color:rgba(244,241,232,.88);max-width:560px">Te mostramos Ziguu con un pedido real de tu obra.</p>
-<form style="margin:38px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:620px">
+<!-- Sin backend: al enviar abre el correo del visitante dirigido a info@ziguu.com con el pedido ya escrito. -->
+<form id="demo-form" style="margin:38px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:620px">
 <label for="mail" style="position:absolute;left:-9999px">Email de trabajo</label>
-<input id="mail" type="email" placeholder="tu@empresa.com" style="flex:1 1 280px;min-width:0;padding:17px 22px;border-radius:999px;border:1px solid rgba(244,241,232,.35);background:rgba(18,9,15,.6);color:#F4F1E8;font:inherit">
-<button type="button" class="gbtn" style="border:0;color:#12090F;font:inherit;font-weight:600;padding:17px 30px;border-radius:999px;cursor:pointer">Pedí una demo</button>
+<input id="mail" name="email" type="email" required autocomplete="email" placeholder="tu@empresa.com" style="flex:1 1 280px;min-width:0;padding:17px 22px;border-radius:999px;border:1px solid rgba(244,241,232,.35);background:rgba(18,9,15,.6);color:#F4F1E8;font:inherit">
+<button type="submit" class="gbtn" style="border:0;color:#12090F;font:inherit;font-weight:600;padding:17px 30px;border-radius:999px;cursor:pointer">Pedí una demo</button>
 </form>
+<p id="demo-msg" role="status" aria-live="polite" style="margin:18px auto 0;max-width:560px;font-size:15px;color:rgba(244,241,232,.8)">O escribinos a <a href="mailto:info@ziguu.com?subject=Pedido%20de%20demo%20%C2%B7%20Ziguu" style="color:#F4802E">info@ziguu.com</a></p>
+<script>
+(function () {
+  var form = document.getElementById('demo-form');
+  var msg = document.getElementById('demo-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var email = document.getElementById('mail').value.trim();
+    var cuerpo = 'Hola, quiero ver una demo de Ziguu con un pedido real de mi obra.\r\n\r\n' +
+      'Mi email: ' + email + '\r\n' +
+      'Empresa: \r\n' +
+      'Teléfono: \r\n';
+    var link = 'mailto:info@ziguu.com?subject=' + encodeURIComponent('Pedido de demo · Ziguu') +
+      '&body=' + encodeURIComponent(cuerpo);
+    if (typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'email' });
+    msg.innerHTML = 'Se abrió tu correo con el pedido: solo falta enviarlo. Si no se abrió, escribinos a ' +
+      '<a href="mailto:info@ziguu.com?subject=Pedido%20de%20demo%20%C2%B7%20Ziguu" style="color:#F4802E">info@ziguu.com</a>.';
+    window.location.href = link;
+  });
+})();
+</script>
 </section>
 
 <!-- FOOTER -->
