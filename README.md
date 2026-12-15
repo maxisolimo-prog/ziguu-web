@@ -8,12 +8,13 @@ Subí la carpeta tal cual a cualquier hosting estático (Nginx, Apache, Netlify,
 
 Para verla en local: `python3 -m http.server` y abrir http://localhost:8000.
 
-## Antes de publicar en el dominio final
+## Dominio, medición y SEO
 
-En el `<head>` de `index.html`:
-
-1. **URL absolutas**: `og:url`, `og:image` y `<link rel="canonical">` apuntan hoy a `https://web.temacy.com/ziguu/`. Cambialas por la URL final (la imagen OG tiene que ser una URL absoluta para que WhatsApp/LinkedIn la muestren).
-2. **Indexación**: tiene `<meta name="robots" content="noindex">`. Sacalo cuando quieras que Google la indexe.
+- URL final: `https://ziguu.com/`. `og:url`, `og:image` y `<link rel="canonical">` ya apuntan ahí (la imagen OG tiene que ser URL absoluta para que WhatsApp/LinkedIn la muestren).
+- Indexación: `index.html` y `registro.html` se indexan; `bases.html` sigue con `noindex` mientras sea borrador.
+- `robots.txt` y `sitemap.xml` en la raíz (URLs absolutas a ziguu.com). Cuando se agregue una página pública, sumala al sitemap.
+- Google Analytics 4: propiedad "Ziguu web", ID de medición `G-6KY134D99F`, en el `<head>` de cada página. Toda página nueva lleva el mismo bloque. `registro.html` manda el evento `sign_up` (con `rol`, sin datos personales) cuando la cuenta se crea.
+- Search Console: propiedad de dominio `ziguu.com`, se verifica con un registro TXT en el DNS (Route 53), no con meta tag. Después de verificar, enviar `https://ziguu.com/sitemap.xml`.
 
 Ya incluye favicon (`img/favicon.png`, `img/apple-touch-icon.png`), meta description e imagen para compartir (`img/og-image.jpg`, 1200×630). Mantenelos siempre.
 
