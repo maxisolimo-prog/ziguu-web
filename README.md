@@ -18,7 +18,24 @@ Para verla en local: `python3 -m http.server` y abrir http://localhost:8000.
 - Google Analytics 4: propiedad "Ziguu web", ID de medición `G-6KY134D99F`, en el `<head>` de cada página. Toda página nueva lleva el mismo bloque. `registro.html` manda el evento `sign_up` (con `rol`, sin datos personales) cuando la cuenta se crea.
 - Search Console: propiedad de dominio `ziguu.com`, se verifica con un registro TXT en el DNS (Route 53), no con meta tag. Después de verificar, enviar `https://ziguu.com/sitemap.xml`.
 
-Ya incluye favicon (`img/favicon.png`, `img/apple-touch-icon.png`), meta description e imagen para compartir (`img/og-image.jpg`, 1200×630). Mantenelos siempre.
+- Datos estructurados: `index.html` tiene un bloque JSON-LD en el `<head>` (organización, sitio, página y servicio). Repite el título, la descripción y el logo: si cambian, actualizalos ahí también. No lleva precios ni valoraciones porque no los hay publicados; por eso no usa el tipo `SoftwareApplication`, que Google marca como inválido sin esos datos.
+- Título y H1: el `<title>` de la home empieza con lo que la gente busca ("Software de compras de materiales para constructoras"). La línea chica sobre el titular ("Compras de materiales para desarrollistas y constructoras") está dentro del `<h1>` a propósito; no la saques a un `<p>`.
+- Enlaces al inicio: desde las otras páginas se enlaza a `./`, no a `index.html`, para no tener dos URLs de la home.
+- `404.html`: página de error con `noindex`. Es la única con rutas que empiezan con `/`, porque se sirve en cualquier URL. En el servidor se muestra para los `.html` que no existen; el resto de las rutas redirige a `app.ziguu.com`.
+
+Ya incluye favicon (`img/favicon.png`, `img/apple-touch-icon.png` de 180×180), meta description e imagen para compartir (`img/og-image.jpg`, 1200×630). Mantenelos siempre.
+
+### Imágenes
+
+- Todos los `<img>` llevan `width` y `height` (las medidas reales del archivo) para que la página no salte al cargar. Los que están más abajo del primer pantallazo llevan `loading="lazy"`.
+- Las fotos de fondo se cargan por CSS. `hero.webp` y `hierro.webp` tienen una versión para celular (`hero-m.webp`, `hierro-m.webp`), recortada en vertical, que se usa por debajo de 700 px de ancho.
+- La foto del hero se precarga con dos `<link rel="preload">` en el `<head>`. Sus `media` tienen que coincidir con el corte de 700 px del CSS; si cambia uno, cambiá el otro.
+- Para regenerarlas desde un original de 2400 px de ancho (con `ffmpeg`):
+
+```sh
+ffmpeg -i original.webp -vf "scale=1920:-2:flags=lanczos" -c:v libwebp -preset photo -compression_level 6 -quality 68 img/hero.webp
+ffmpeg -i original.webp -vf "crop=1000:1214:(iw-1000)/2:0" -c:v libwebp -preset photo -compression_level 6 -quality 62 img/hero-m.webp
+```
 
 ## Notas
 
