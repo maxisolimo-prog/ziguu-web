@@ -103,4 +103,4 @@ Niveles de cuenta: `inicial` (solo modo inicial, no escribe a terceros) → `ver
 
 El pie de `index.html`, `bases.html` y `privacidad.html` dice que Ziguu es desarrollada y operada por COMERCIAL CLOUD S.A.S., con CUIT, domicilio legal y links a Política de privacidad, Términos y condiciones y Contacto (`info@ziguu.com`). Sirve para que Meta y Google vinculen la marca con la empresa; el JSON-LD de `index.html` repite razón social, CUIT y domicilio (`legalName`, `taxID`, `address`). Si cambia algún dato, actualizá los cuatro lugares.
 
-QR de Data Fiscal (Formulario 960/D): está en el pie de `index.html`, bloque `dfiscal`, con el código que entregó ARCA pasado a `https://` para que el navegador no lo bloquee. Si ARCA genera uno nuevo, reemplazá el valor de `qr=` en ese link.
+QR de Data Fiscal (Formulario 960/D): está en el pie de `index.html`, bloque `dfiscal`, con el código que entregó ARCA; solo la imagen pasa a `https://` para que el navegador no la bloquee (el link queda como lo dio ARCA). Si ARCA genera uno nuevo, reemplazá el valor de `qr=` en ese link.
