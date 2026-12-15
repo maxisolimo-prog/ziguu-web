@@ -41,7 +41,11 @@
       "logo": { "@type": "ImageObject", "url": "https://ziguu.com/img/logo.webp", "width": 240, "height": 120 },
       "image": "https://ziguu.com/img/og-image.jpg",
       "description": "Software de compras de materiales de construcción para constructoras y desarrollistas.",
-      "areaServed": { "@type": "Country", "name": "Argentina" }
+      "areaServed": { "@type": "Country", "name": "Argentina" },
+      "legalName": "COMERCIAL CLOUD S.A.S.",
+      "taxID": "30-71958515-5",
+      "email": "info@ziguu.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Calle República De Siria 641", "addressLocality": "Córdoba", "addressRegion": "Córdoba", "addressCountry": "AR" }
     },
     {
       "@type": "WebSite",
@@ -111,6 +115,7 @@ a{color:#F4F1E8}a:hover{color:#F4802E}
 @keyframes travel{0%{left:0}70%{left:calc(100% - 13px)}100%{left:calc(100% - 13px);opacity:0}}
 @keyframes pop{0%,100%{transform:translateY(0)}15%{transform:translateY(-6px)}30%{transform:translateY(0)}}
 .flinks a{color:rgba(244,241,232,.72);text-decoration:none}.flinks a:hover{color:#F4802E}
+.flegal a{color:rgba(244,241,232,.72);text-decoration:underline;text-decoration-color:rgba(244,241,232,.25);text-underline-offset:3px}.flegal a:hover{color:#F4802E;text-decoration-color:#F4802E}
 @media (max-width:900px){.flowline{display:none}}
 @media (prefers-reduced-motion:reduce){.flowline:before,.flowdot,.step{animation:none}}
 </style>
@@ -446,9 +451,24 @@ table.mono{min-width:600px !important;font-size:12px !important}
 <a href="https://app.ziguu.com/">Acceso clientes</a>
 </nav>
 </div>
+<!-- Datos legales: Ziguu ↔ COMERCIAL CLOUD S.A.S. (tal como figuran en ARCA). Mismo bloque en bases.html y privacidad.html. -->
+<div class="flegal" style="max-width:1200px;margin:0 auto;padding:24px 24px;display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:center;border-top:1px solid rgba(244,241,232,.08)">
+<div style="flex:1 1 420px;max-width:760px">
+<p style="margin:0;color:rgba(244,241,232,.86)">Ziguu es una plataforma desarrollada y operada por <strong style="font-weight:600;color:#F4F1E8">COMERCIAL CLOUD S.A.S.</strong></p>
+<p style="margin:6px 0 0;font-size:13px">CUIT <span style="font-family:'JetBrains Mono',monospace">30-71958515-5</span> · Domicilio legal: Calle República De Siria 641, Córdoba Capital, Córdoba, Argentina</p>
+<nav aria-label="Información legal" style="display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px">
+<a href="privacidad.html">Política de privacidad</a>
+<a href="bases.html">Términos y condiciones</a>
+<a href="mailto:info@ziguu.com">Contacto</a>
+</nav>
+</div>
+<!-- QR de Data Fiscal de ARCA (Formulario 960/D). Pegar acá el código HTML que da ARCA y quitar los comentarios del div:
+<div class="dfiscal" style="flex:0 0 auto;line-height:0">PEGAR CÓDIGO DE ARCA</div>
+-->
+</div>
 <div style="max-width:1200px;margin:0 auto;padding:20px 24px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid rgba(244,241,232,.08)">
 <span style="display:flex;align-items:center;gap:10px">Un producto de <img src="img/temacy.svg" alt="Temacy" width="1364" height="383" loading="lazy" decoding="async" style="height:22px;width:auto;display:block;margin-top:5px"></span>
-<span style="font-family:'JetBrains Mono',monospace">© 2026 Ziguu · Argentina</span>
+<span style="font-family:'JetBrains Mono',monospace">© 2026 Ziguu · Todos los derechos reservados</span>
 </div>
 </footer>
 </div>

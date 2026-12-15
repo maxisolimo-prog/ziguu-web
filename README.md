@@ -98,3 +98,9 @@ En este orden:
 Errores: `4xx {"mensaje": "texto para mostrar al usuario"}`. Si el formulario y la app están en dominios distintos, habilitar CORS para el dominio de la web.
 
 Niveles de cuenta: `inicial` (solo modo inicial, no escribe a terceros) → `verificada` (email verificado; tope 1 pedido por día a 5 proveedores) → `completa` (con código de invitación válido, o aprobada por el equipo Ziguu).
+
+## Datos legales y Data Fiscal (ARCA)
+
+El pie de `index.html`, `bases.html` y `privacidad.html` dice que Ziguu es desarrollada y operada por COMERCIAL CLOUD S.A.S., con CUIT, domicilio legal y links a Política de privacidad, Términos y condiciones y Contacto (`info@ziguu.com`). Sirve para que Meta y Google vinculen la marca con la empresa; el JSON-LD de `index.html` repite razón social, CUIT y domicilio (`legalName`, `taxID`, `address`). Si cambia algún dato, actualizá los cuatro lugares.
+
+QR de Data Fiscal (Formulario 960/D): en el pie de `index.html` hay un bloque comentado `dfiscal`. Pegá ahí el código HTML que entrega ARCA y sacale los comentarios. Cambiá `http://` por `https://` en las URLs del código para que el navegador no lo bloquee.
