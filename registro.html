@@ -42,8 +42,7 @@
 window.ZIGUU_REGISTRO = {
   ENDPOINT: "",
   TURNSTILE_SITEKEY: "1x00000000000000000000AA",
-  BASES_URL: "bases.html",
-  BASES_VERSION: "v1-borrador"
+  BASES_VERSION: "pendiente"
 };
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -147,8 +146,8 @@ input.fld[aria-invalid="true"]{border-color:#EF4141}
 <div><label for="codigo">Código de invitación <span class="opt">(opcional)</span></label><input id="codigo" name="codigo" class="fld mono" autocomplete="off" placeholder="Ej. K7M2Q9" style="text-transform:uppercase"></div>
 <div class="hp" aria-hidden="true"><label for="sitio_web">Sitio web</label><input id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
 <div class="cf-turnstile" data-theme="dark" data-language="es"></div>
-<label class="check"><input type="checkbox" id="acepta" required> <span>Acepto las <a href="bases.html" target="_blank" rel="noopener">Bases y condiciones</a> y que Ziguu use datos de compra de forma anónima para la red.</span></label>
-<div class="err" id="e-acepta" style="margin-top:-8px">Tenés que aceptar las Bases y condiciones.</div>
+<label class="check"><input type="checkbox" id="acepta" required> <span>Acepto los Términos y condiciones y que Ziguu use datos de compra de forma anónima para la red.</span></label>
+<div class="err" id="e-acepta" style="margin-top:-8px">Tenés que aceptar los Términos y condiciones.</div>
 <div class="msg" id="msg" role="alert"></div>
 <button type="submit" class="submit gbtn" id="enviar">Crear cuenta y entrar →</button>
 <p class="note">Te mandamos un código al email para activar el envío de pedidos.</p>
@@ -162,7 +161,6 @@ input.fld[aria-invalid="true"]{border-color:#EF4141}
   var RUBROS = ['Corralón', 'Hierro y acero', 'Áridos', 'Hormigón', 'Sanitarios', 'Electricidad', 'Pintura', 'Aberturas', 'Maderas', 'Ferretería', 'Otro'];
   var rol = 'comprador', rubros = [];
   document.querySelector('.cf-turnstile').setAttribute('data-sitekey', C.TURNSTILE_SITEKEY);
-  document.querySelector('.check a').href = C.BASES_URL;
 
   var box = document.getElementById('rubros');
   RUBROS.forEach(function (r) {

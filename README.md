@@ -13,7 +13,7 @@ Para verla en local: `python3 -m http.server` y abrir http://localhost:8000.
 - Acceso de clientes: el botón "Ingresar" (nav de `index.html`) y "¿Ya tenés cuenta? Ingresá" (`registro.html`) apuntan a `https://app.ziguu.com/`. Si el login de la app queda en otra URL, cambiala en esos dos lugares.
 
 - URL final: `https://ziguu.com/`. `og:url`, `og:image` y `<link rel="canonical">` ya apuntan ahí (la imagen OG tiene que ser URL absoluta para que WhatsApp/LinkedIn la muestren).
-- Indexación: `index.html` y `privacidad.html` se indexan. `registro.html` tiene `noindex` y está fuera del sitemap mientras el alta no funcione: al activarla, sacar el `noindex` y volver a sumarla a `sitemap.xml`. `bases.html` sigue con `noindex` mientras sea borrador.
+- Indexación: `index.html` y `privacidad.html` se indexan. `registro.html` tiene `noindex` y está fuera del sitemap mientras el alta no funcione: al activarla, sacar el `noindex` y volver a sumarla a `sitemap.xml`.
 - `robots.txt` y `sitemap.xml` en la raíz (URLs absolutas a ziguu.com). Cuando se agregue una página pública, sumala al sitemap.
 - Google Analytics 4: propiedad "Ziguu web", ID de medición `G-6KY134D99F`, en el `<head>` de cada página. Toda página nueva lleva el mismo bloque. `registro.html` manda el evento `sign_up` (con `rol`, sin datos personales) cuando la cuenta se crea.
 - Search Console: propiedad de dominio `ziguu.com`, se verifica con un registro TXT en el DNS (Route 53), no con meta tag. Después de verificar, enviar `https://ziguu.com/sitemap.xml`.
@@ -46,9 +46,9 @@ ffmpeg -i original.webp -vf "crop=1000:1214:(iw-1000)/2:0" -c:v libwebp -preset 
 
 Las plantillas de correo de la app están en `emails/` (ver `emails/README.md`). No forman parte de la landing: si subís la carpeta al hosting, podés excluir `emails/`.
 
-## Registro (`registro.html`) y Bases y condiciones (`bases.html`)
+## Registro (`registro.html`)
 
-`registro.html` es el formulario de alta para compradores y proveedores. Es estático: valida en el navegador y hace `POST` a la app, que crea la cuenta y devuelve la URL de entrada (autologin). Propuesta completa y decisiones: [`docs/registro-propuesta.md`](docs/registro-propuesta.md). Bases: [`docs/bases-y-condiciones-v1.md`](docs/bases-y-condiciones-v1.md) (borrador, falta revisión legal; `bases.html` lo muestra con un aviso de borrador).
+`registro.html` es el formulario de alta para compradores y proveedores. Es estático: valida en el navegador y hace `POST` a la app, que crea la cuenta y devuelve la URL de entrada (autologin).
 
 ### Configurar
 
@@ -56,7 +56,7 @@ Arriba de `registro.html`, en `window.ZIGUU_REGISTRO`:
 
 - `ENDPOINT`: URL del endpoint de la app (por ejemplo `https://app.ziguu.com/api/registro`). Vacío = **modo prueba**: valida todo y muestra lo que se enviaría, sin crear nada.
 - `TURNSTILE_SITEKEY`: hoy tiene la clave de **prueba** pública de Cloudflare (`1x00000000000000000000AA`, siempre pasa). Para producción, crear el widget en Cloudflare Turnstile y poner la site key real. El secret va solo en el servidor.
-- `BASES_URL` y `BASES_VERSION`: link y versión de las Bases que acepta el usuario.
+- `BASES_VERSION`: versión de los Términos y condiciones que acepta el usuario. Hoy no hay una versión publicada: el checkbox no tiene link hasta que estén aprobados.
 
 Links útiles: `registro.html?rol=proveedor` abre en la pestaña de proveedor; `registro.html?codigo=K7M2Q9` precarga un código de invitación. También toma `utm_source` y `utm_campaign`.
 
@@ -76,7 +76,7 @@ Recibe JSON:
   "password": "********",
   "codigo": "K7M2Q9",
   "acepta_bases": true,
-  "bases_version": "v1-borrador",
+  "bases_version": "pendiente",
   "turnstile_token": "…",
   "sitio_web": "",
   "ms_en_formulario": 41250,
@@ -101,6 +101,10 @@ Niveles de cuenta: `inicial` (solo modo inicial, no escribe a terceros) → `ver
 
 ## Datos legales y Data Fiscal (ARCA)
 
-El pie de `index.html`, `bases.html` y `privacidad.html` dice que Ziguu es desarrollada y operada por COMERCIAL CLOUD S.A.S., con CUIT, domicilio legal y links a Política de privacidad, Términos y condiciones y Contacto (`info@ziguu.com`). Sirve para que Meta y Google vinculen la marca con la empresa; el JSON-LD de `index.html` repite razón social, CUIT y domicilio (`legalName`, `taxID`, `address`). Si cambia algún dato, actualizá los cuatro lugares.
+El pie de `index.html` y `privacidad.html` dice que Ziguu es desarrollada y operada por COMERCIAL CLOUD S.A.S., con CUIT, domicilio legal y links a Política de privacidad y Contacto (`info@ziguu.com`). Sirve para que Meta y Google vinculen la marca con la empresa; el JSON-LD de `index.html` repite razón social, CUIT y domicilio (`legalName`, `taxID`, `address`). Si cambia algún dato, actualizá los tres lugares.
 
 QR de Data Fiscal (Formulario 960/D): está en el pie de `index.html`, bloque `dfiscal`, con el código que entregó ARCA; solo la imagen pasa a `https://` para que el navegador no la bloquee (el link queda como lo dio ARCA). Si ARCA genera uno nuevo, reemplazá el valor de `qr=` en ese link.
+
+## Regla: nada en borrador en este repo
+
+Todo lo que está en este repo se publica en ziguu.com. No subir páginas, textos ni documentos en borrador o en revisión (por ejemplo los Términos y condiciones antes de la revisión legal). Los borradores viven fuera del repo hasta que estén aprobados.
