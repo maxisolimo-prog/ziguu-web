@@ -44,7 +44,7 @@ window.ZIGUU_REGISTRO = {
   ENDPOINT: "",
   MAIL_REGISTRO: "info@ziguu.com",
   TURNSTILE_SITEKEY: "1x00000000000000000000AA",
-  BASES_VERSION: "pendiente"
+  BASES_VERSION: "v2"
 };
 </script>
 <script>
@@ -154,8 +154,8 @@ input.fld[aria-invalid="true"]{border-color:#EF4141}
 <div><label for="codigo">Código de invitación <span class="opt">(opcional)</span></label><input id="codigo" name="codigo" class="fld mono" autocomplete="off" placeholder="Ej. K7M2Q9" style="text-transform:uppercase"></div>
 <div class="hp" aria-hidden="true"><label for="sitio_web">Sitio web</label><input id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
 <div class="cf-turnstile" data-theme="dark" data-language="es"></div>
-<label class="check"><input type="checkbox" id="acepta" required> <span>Acepto los Términos y condiciones y que Ziguu use datos de compra de forma anónima para la red.</span></label>
-<div class="err" id="e-acepta" style="margin-top:-8px">Tenés que aceptar los Términos y condiciones.</div>
+<label class="check"><input type="checkbox" id="acepta" required> <span>Acepto las <a href="bases.html" target="_blank" rel="noopener">Bases y condiciones</a> y que Ziguu use datos de compra de forma anónima para la red.</span></label>
+<div class="err" id="e-acepta" style="margin-top:-8px">Tenés que aceptar las Bases y condiciones.</div>
 <div class="msg" id="msg" role="alert"></div>
 <button type="submit" class="submit gbtn" id="enviar">Crear cuenta y entrar →</button>
 <p class="note">Te mandamos un código al email para activar el envío de pedidos.</p>
@@ -256,7 +256,7 @@ input.fld[aria-invalid="true"]{border-color:#EF4141}
     ];
     if (rol === 'proveedor') lineas.push('Rubros: ' + rubros.join(', '));
     if (v('codigo')) lineas.push('Código de invitación: ' + v('codigo').toUpperCase());
-    lineas.push('Acepto los Términos y condiciones.');
+    lineas.push('Acepto las Bases y condiciones (' + C.BASES_VERSION + ').');
     var origen = [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / ');
     if (origen) lineas.push('Origen: ' + origen);
     var link = 'mailto:' + C.MAIL_REGISTRO + '?subject=' + encodeURIComponent('Registro en Ziguu · ' + v('empresa')) +

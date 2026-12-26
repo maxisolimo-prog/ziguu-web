@@ -56,7 +56,7 @@ Arriba de `registro.html`, en `window.ZIGUU_REGISTRO`:
 
 - `ENDPOINT`: URL del endpoint de la app (por ejemplo `https://app.ziguu.com/api/registro`). Vacío = **modo prueba**: valida todo y muestra lo que se enviaría, sin crear nada.
 - `TURNSTILE_SITEKEY`: hoy tiene la clave de **prueba** pública de Cloudflare (`1x00000000000000000000AA`, siempre pasa). Para producción, crear el widget en Cloudflare Turnstile y poner la site key real. El secret va solo en el servidor.
-- `BASES_VERSION`: versión de los Términos y condiciones que acepta el usuario. Hoy no hay una versión publicada: el checkbox no tiene link hasta que estén aprobados.
+- `BASES_VERSION`: versión de las Bases y condiciones (`bases.html`) que acepta el usuario. Hoy `v2`. Al publicar una versión nueva, cambiarla acá y en `bases.html`.
 
 Links útiles: `registro.html?rol=proveedor` abre en la pestaña de proveedor; `registro.html?codigo=K7M2Q9` precarga un código de invitación. También toma `utm_source` y `utm_campaign`.
 
@@ -76,7 +76,7 @@ Recibe JSON:
   "password": "********",
   "codigo": "K7M2Q9",
   "acepta_bases": true,
-  "bases_version": "pendiente",
+  "bases_version": "v2",
   "turnstile_token": "…",
   "sitio_web": "",
   "ms_en_formulario": 41250,
@@ -107,4 +107,4 @@ QR de Data Fiscal (Formulario 960/D): está en el pie de `index.html`, bloque `d
 
 ## Regla: nada en borrador en este repo
 
-Todo lo que está en este repo se publica en ziguu.com. No subir páginas, textos ni documentos en borrador o en revisión (por ejemplo los Términos y condiciones antes de la revisión legal). Los borradores viven fuera del repo hasta que estén aprobados.
+Todo lo que está en este repo se publica en ziguu.com. No subir páginas, textos ni documentos en borrador o en revisión (por ejemplo una versión nueva de las Bases antes de que esté aprobada). Los borradores viven fuera del repo hasta que estén aprobados.
